@@ -13,7 +13,7 @@ const classes = defineCollection({
     dateEnd: z.union([z.string(), z.date()]).optional(),
     time: z.string(),
     instructor: z.string(),
-    price: z.string(),
+    price: z.string().optional(),
     location: z.string(),
     image: z.string(),
     imageAlt: z.string(),

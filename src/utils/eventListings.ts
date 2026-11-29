@@ -124,7 +124,7 @@ export function buildEventOccurrences(classEntries: any[], zeffyData: ZeffyData)
         dateLabel: data.dateLabel,
         timeLabel: data.time,
         instructor: data.instructor,
-        price: data.price,
+        price: data.price?.trim() || undefined,
         location: data.location,
         image: data.image,
         imageAlt: data.imageAlt,

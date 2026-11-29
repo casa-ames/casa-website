@@ -36,7 +36,7 @@ After the refresh, open the public **Events** page. Confirm that every occurrenc
 Use **Website-only listings** in the CASA Website Editor only when an announcement should appear in the schedule but has no Zeffy campaign—for example, an informational open house without registration. Do not duplicate an event already maintained in Zeffy.
 
 1. Open **Website-only listings** and choose **New Website-only listing**.
-2. Enter its public title, summary, dates, time, location and any other applicable information.
+2. Fill in the fields marked with an asterisk (*). **Price** is optional. Leave it blank to hide the price line, or enter `Free` to display it. Use Zeffy for paid events.
 3. Upload a prepared image, add an accessible image description and enter its focal-point settings. Use the square preview because all schedule thumbnails are square.
 4. Select its availability and whether it should appear on the homepage.
 5. Save it and move it through the editorial workflow (**Draft → In Review → Ready → Published**).
@@ -57,6 +57,20 @@ Publishing updates GitHub and starts an automatic website deployment. Allow a fe
 For a Zeffy-managed class or event, make the change in Zeffy. The public calendar will update during the next automatic refresh. Close, cancel or archive registration in Zeffy before making a public announcement elsewhere.
 
 For a website-only listing, open it in the editor, make the change, and pass it through the editorial workflow (**Draft → In Review → Ready → Published**). After it ends, set its status to **Past** rather than deleting its record.
+
+## Members and mailing lists
+
+Open **Members & mailing lists** in the CASA Website Editor. The three links take you to the services that manage access and store the records. Sign in with the account CASA has authorized for each service.
+
+- **Member roster:** In the restricted Google Sheet, membership coordinators can update a member's contact details, membership status and preference for internal emails.
+- **Internal member emails:** In Google Groups, managers can invite active members who want internal emails and remove people whose membership ends. Members can change their delivery preference or leave the group. Record a member's opt-out when you update the roster so they stay off the mailing list.
+- **Public newsletter:** In Zeffy, open **Contacts → Lists** to manage the newsletter audience and **Contacts → Sign-up Forms** to manage subscriptions. Send to the newsletter list. Ticket registration alone does not sign someone up for the newsletter.
+
+Keep contact records in these services. Website Editor entries and uploads are stored in the public website repository.
+
+## Read contact inquiries
+
+`Source` is the page or channel that brought a visitor to the form. `Interest` is the topic they picked in the dropdown. The notification subject includes both, and the submission includes each field separately. **Contact page** is the source when no earlier page is identifiable.
 
 ## Add or reuse a website image
 
