@@ -1,0 +1,86 @@
+<dialog class="event-share" aria-labelledby="event-share-heading" data-event-share-dialog>
+  <div class="event-share__content">
+    <form method="dialog">
+      <button class="event-share__close" type="submit" aria-label="Close share options">×</button>
+    </form>
+    <h2 id="event-share-heading">Share this event</h2>
+    <p data-share-title></p>
+    <label for="event-share-link">Event link</label>
+    <input id="event-share-link" type="url" readonly data-share-link />
+    <div class="event-share__options">
+      <button class="button button--red" type="button" data-share-copy>Copy link</button>
+      <a class="button" href="mailto:" data-share-email>Email link</a>
+      <button class="button" type="button" data-share-device hidden>More options</button>
+    </div>
+    <p class="event-share__status" role="status" data-share-status></p>
+  </div>
+</dialog>
+
+<script>
+  const dialog = document.querySelector<HTMLDialogElement>('[data-event-share-dialog]');
+  const title = dialog?.querySelector<HTMLElement>('[data-share-title]');
+  const link = dialog?.querySelector<HTMLInputElement>('[data-share-link]');
+  const copy = dialog?.querySelector<HTMLButtonElement>('[data-share-copy]');
+  const email = dialog?.querySelector<HTMLAnchorElement>('[data-share-email]');
+  const device = dialog?.querySelector<HTMLButtonElement>('[data-share-device]');
+  const status = dialog?.querySelector<HTMLElement>('[data-share-status]');
+
+  if (dialog && title && link && copy && email && device && status) {
+    document.addEventListener('click', (event) => {
+      if (!(event.target instanceof Element)) return;
+      const button = event.target.closest<HTMLButtonElement>('[data-event-share]');
+      const href = button?.dataset.eventShare;
+      if (!button || !href) return;
+
+      const url = new URL(href, location.origin).href;
+      const eventTitle = button.closest('article')?.querySelector('h4')?.textContent?.trim() ?? 'CASA event';
+      title.textContent = eventTitle;
+      link.value = url;
+      email.href = `mailto:?subject=${encodeURIComponent(eventTitle)}&body=${encodeURIComponent(url)}`;
+      device.hidden = typeof navigator.share !== 'function';
+      status.textContent = '';
+      dialog.showModal();
+    });
+
+    copy.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(link.value);
+        status.textContent = 'Link copied.';
+      } catch {
+        link.focus();
+        link.select();
+        status.textContent = 'The link is selected and ready to copy.';
+      }
+    });
+
+    device.addEventListener('click', async () => {
+      try {
+        await navigator.share({ title: title.textContent ?? 'CASA event', url: link.value });
+      } catch (error) {
+        if (!(error instanceof DOMException && error.name === 'AbortError')) {
+          status.textContent = 'Use Copy link or Email link to share this event.';
+        }
+      }
+    });
+
+    dialog.addEventListener('click', (event) => {
+      if (event.target === dialog) dialog.close();
+    });
+  }
+</script>
+
+<style>
+  .event-share { width: min(92vw, 510px); max-width: none; max-height: 90svh; padding: 0; border: 0; color: var(--black); background: var(--white); box-shadow: 0 22px 70px rgb(0 0 0 / 24%); }
+  .event-share::backdrop { background: rgb(0 0 0 / 42%); }
+  .event-share__content { position: relative; padding: clamp(1.4rem, 5vw, 2.75rem); }
+  .event-share__content h2 { margin: 0 2rem 0.45rem 0; font-size: clamp(1.8rem, 4vw, 2.6rem); line-height: 1.1; }
+  .event-share__content [data-share-title] { margin: 0 0 1.5rem; color: var(--gray-700); }
+  .event-share__content label { display: block; margin-bottom: 0.3rem; font-size: 0.88rem; font-weight: 600; }
+  .event-share__content input { box-sizing: border-box; width: 100%; padding: 0.65rem; border: var(--line); color: var(--black); background: var(--gray-50); font: inherit; }
+  .event-share__options { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.8rem; }
+  .event-share__options .button { min-height: 2.75rem; padding-inline: 0.75rem; font-size: 0.86rem; }
+  .event-share__options [hidden] { display: none; }
+  .event-share__status { min-height: 1.4rem; margin: 0.7rem 0 0; font-size: 0.88rem; }
+  .event-share__close { position: absolute; top: 0.55rem; right: 0.55rem; width: 2.75rem; height: 2.75rem; padding: 0; border: 0; background: transparent; font-size: 1.8rem; cursor: pointer; }
+  .event-share__close:hover { color: var(--red); }
+</style>

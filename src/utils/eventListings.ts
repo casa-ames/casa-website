@@ -187,6 +187,21 @@ export function buildEventOccurrences(classEntries: any[], zeffyData: ZeffyData,
     .sort((a, b) => a.start.getTime() - b.start.getTime());
 }
 
+export function splitEventSchedule(events: EventOccurrence[], now = new Date()) {
+  const today = dateKey(now);
+  const upcoming: EventOccurrence[] = [];
+  const past: EventOccurrence[] = [];
+
+  for (const event of events) {
+    const finished = event.status === 'past' || dateKey(event.end ?? event.start) < today;
+    (finished ? past : upcoming).push(event);
+  }
+
+  upcoming.sort((a, b) => a.start.getTime() - b.start.getTime());
+  past.sort((a, b) => (b.end ?? b.start).getTime() - (a.end ?? a.start).getTime());
+  return { upcoming, past };
+}
+
 const MIN_FEATURED_EVENTS = 3;
 const MAX_FEATURED_EVENTS = 15;
 
