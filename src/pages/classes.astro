@@ -54,7 +54,7 @@ const imageSource = (image?: string) => image
       <div class="event-list__rows">
         {events.map((event) => (
           <article class="event-row" id={event.id} data-expandable-event>
-            <figure class="event-row__thumbnail media-frame">
+            <figure class:list={['event-row__thumbnail', 'media-frame', { 'event-row__thumbnail--original': event.imageLayout === 'original' }]}>
               <img src={imageSource(event.image)} alt={event.imageAlt || ''} loading="lazy" />
             </figure>
             <div class="event-row__date">
@@ -74,6 +74,9 @@ const imageSource = (image?: string) => image
                 <span data-event-toggle-label>Show full description</span>
                 <span aria-hidden="true">＋</span>
               </button>
+              {event.imageLayout === 'original' && event.image && (
+                <a class="text-link event-row__poster-link" href={imageSource(event.image)} target="_blank" rel="noreferrer">View full poster</a>
+              )}
             </div>
             <dl class="event-row__details">
               <div><dt>Time</dt><dd>{event.timeLabel}</dd></div>
@@ -133,6 +136,8 @@ const imageSource = (image?: string) => image
   .event-row.is-expanded { align-items: center; padding-block: 2rem; }
   .event-row:target { background: linear-gradient(90deg, rgb(255 0 0 / 7%), transparent 58%); }
   .event-row__thumbnail { width: 140px; aspect-ratio: 1; }
+  .event-row__thumbnail--original { aspect-ratio: auto; }
+  .event-row__thumbnail--original img { display: block; height: auto; }
   .event-row p, .event-row dl { margin: 0; }
   .event-row__date { display: grid; gap: 0.35rem; }
   .event-row__date span { color: var(--red); font-size: 0.78rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
@@ -143,6 +148,7 @@ const imageSource = (image?: string) => image
   .event-row__expand { display: inline-flex; align-items: center; gap: 0.35rem; border: 0; padding: 0.65rem 0 0; background: transparent; color: var(--red); font: inherit; font-size: 0.82rem; font-weight: 600; cursor: pointer; }
   .event-row__expand span:last-child { display: inline-block; font-size: 1.05rem; transition: transform var(--motion); }
   .event-row.is-expanded .event-row__expand span:last-child { transform: rotate(45deg); }
+  .event-row__poster-link { display: block; width: fit-content; margin-top: 0.4rem; font-size: 0.82rem; }
   .event-row__details { display: grid; gap: 0.25rem; color: var(--gray-700); font-size: 0.92rem; }
   .event-row__details div { display: grid; grid-template-columns: 66px 1fr; gap: 0.7rem; }
   .event-row__details dt { color: var(--black); font-weight: 600; }

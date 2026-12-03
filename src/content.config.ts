@@ -17,6 +17,7 @@ const classes = defineCollection({
     location: z.string(),
     image: z.string(),
     imageAlt: z.string(),
+    imageLayout: z.enum(['square', 'original']).optional(),
     focusX: z.number().min(0).max(100).default(50),
     focusY: z.number().min(0).max(100).default(50),
     status: z.enum(['upcoming', 'sold-out', 'cancelled', 'past', 'coming-soon']),

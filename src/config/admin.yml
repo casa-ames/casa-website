@@ -58,6 +58,14 @@ collections:
       - { label: Show on homepage, name: featured, widget: boolean, default: false }
       - { label: Zeffy registration link, name: registrationUrl, widget: string, required: false }
       - { label: Full description, name: body, widget: markdown, required: false }
+      - label: Image framing
+        name: imageLayout
+        widget: select
+        required: false
+        hint: "Choose Original proportions for a poster that should stay fully visible. Other images use a square thumbnail by default."
+        options:
+          - { label: Square thumbnail, value: square }
+          - { label: Original proportions, value: original }
 
   - name: gallery
     label: Image library
