@@ -4,16 +4,20 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Logo from '../components/Logo.astro';
 import ArrowIcon from '../components/ArrowIcon.astro';
 import EventAction from '../components/EventAction.astro';
+import homepageFeatures from '../data/homepage-features.json';
 import zeffyData from '../data/zeffy-events.json';
-import { buildEventOccurrences } from '../utils/eventListings';
+import { buildEventOccurrences, selectFeaturedEvents } from '../utils/eventListings';
 import { publicAsset } from '../utils/publicAsset';
 
 const allClasses = await getCollection('classes');
 const featuredClassIds = new Set(allClasses.filter(({ data }) => data.featured).map(({ id }) => `class-${id}`));
-const events = buildEventOccurrences(allClasses, zeffyData)
-  .filter((event) => event.source === 'zeffy' || featuredClassIds.has(event.id))
-  .filter((event) => event.status !== 'cancelled')
-  .slice(0, 3);
+const now = new Date();
+const events = selectFeaturedEvents(
+  buildEventOccurrences(allClasses, zeffyData, now),
+  featuredClassIds,
+  homepageFeatures.zeffyLinks ?? [],
+  now,
+);
 const heroImages = (await getCollection('gallery'))
   .filter(({ data }) => data.hero)
   .sort((a, b) => a.data.order - b.data.order)
@@ -96,7 +100,7 @@ const eventImageSource = (image?: string) => image
     <div class="home-classes__list">
       {events.map((event) => (
         <article class="home-class" data-event-link={`${href('/classes/')}#${event.id}`}>
-          <figure class="home-class__thumbnail media-frame">
+          <figure class:list={['home-class__thumbnail', 'media-frame', { 'home-class__thumbnail--original': event.imageLayout === 'original' }]}>
             <img src={eventImageSource(event.image)} alt={event.imageAlt || ''} loading="lazy" />
           </figure>
           <div class="home-class__date">
@@ -112,7 +116,7 @@ const eventImageSource = (image?: string) => image
             {event.price && <div><dt>Price</dt><dd>{event.price}</dd></div>}
           </dl>
           <div class="home-class__cta">
-            <p class="home-class__status">{statusLabel[event.status]}</p>
+            <p class="home-class__status">{event.attendanceUnconfirmed && event.status === 'upcoming' ? 'Details pending' : statusLabel[event.status]}</p>
             <EventAction
               event={event}
               class="home-class__action"
@@ -231,6 +235,8 @@ const eventImageSource = (image?: string) => image
   .home-class { display: grid; grid-template-columns: 104px minmax(100px, 0.65fr) minmax(300px, 2fr) minmax(170px, 0.9fr) 150px; align-items: center; gap: 1.5rem; border-bottom: var(--line); padding: 1.2rem 0.7rem; margin-inline: -0.7rem; transition: background var(--motion); cursor: pointer; }
   .home-class:hover { background: var(--gray-50); }
   .home-class__thumbnail { width: 104px; aspect-ratio: 1; }
+  .home-class__thumbnail--original { aspect-ratio: auto; }
+  .home-class__thumbnail--original img { display: block; height: auto; }
   .home-class__date { display: grid; gap: 0.35rem; }
   .home-class__date span { color: var(--red); font-size: 0.78rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
   .home-class__date strong { font-size: 1rem; font-weight: 700; letter-spacing: -0.01em; text-transform: uppercase; }

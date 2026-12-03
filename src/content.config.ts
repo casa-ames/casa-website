@@ -17,11 +17,20 @@ const classes = defineCollection({
     location: z.string(),
     image: z.string(),
     imageAlt: z.string(),
+    imageLayout: z.enum(['square', 'original']).optional(),
+    poster: z.string().optional(),
     focusX: z.number().min(0).max(100).default(50),
     focusY: z.number().min(0).max(100).default(50),
     status: z.enum(['upcoming', 'sold-out', 'cancelled', 'past', 'coming-soon']),
+    attendanceUnconfirmed: z.boolean().default(false),
     featured: z.boolean().default(false),
     registrationUrl: z.url().optional(),
+    socialLinks: z.object({
+      facebook: z.string().optional(),
+      instagram: z.string().optional(),
+      youtube: z.string().optional(),
+      other: z.string().optional(),
+    }).optional(),
   }),
 });
 
