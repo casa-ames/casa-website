@@ -1,5 +1,7 @@
 const timeZone = 'America/Chicago';
 
+export type SocialNetwork = 'facebook' | 'instagram' | 'youtube' | 'other';
+
 export interface EventOccurrence {
   id: string;
   title: string;
@@ -18,7 +20,9 @@ export interface EventOccurrence {
   image?: string;
   imageAlt?: string;
   imageLayout?: 'square' | 'original';
+  poster?: string;
   registrationUrl?: string;
+  socialLinks?: Partial<Record<SocialNetwork, string>>;
   attendanceUnconfirmed?: boolean;
   status: 'upcoming' | 'sold-out' | 'cancelled' | 'past' | 'coming-soon';
   source: 'website' | 'zeffy';
@@ -64,9 +68,6 @@ const dateKey = (date: Date) => {
 
 const monthKey = (date: Date) => dateKey(date).slice(0, 7);
 
-const hasEventDatePassed = (start: Date, end?: Date) =>
-  dateKey(end ?? start) < dateKey(new Date());
-
 const eventDateLabel = (date: Date) => new Intl.DateTimeFormat('en-US', {
   timeZone,
   month: 'short',
@@ -103,7 +104,9 @@ const safeDate = (value: unknown) => {
   return Number.isNaN(date.getTime()) ? null : date;
 };
 
-export function buildEventOccurrences(classEntries: any[], zeffyData: ZeffyData): EventOccurrence[] {
+export function buildEventOccurrences(classEntries: any[], zeffyData: ZeffyData, now = new Date()): EventOccurrence[] {
+  const today = dateKey(now);
+  const hasEventDatePassed = (start: Date, end?: Date) => dateKey(end ?? start) < today;
   const websiteEvents: EventOccurrence[] = classEntries
     .map(({ id, data }) => {
       const start = safeDate(data.dateStart)!;
@@ -131,7 +134,9 @@ export function buildEventOccurrences(classEntries: any[], zeffyData: ZeffyData)
         image: data.image,
         imageAlt: data.imageAlt,
         imageLayout: data.imageLayout,
+        poster: data.poster,
         registrationUrl: data.registrationUrl,
+        socialLinks: data.socialLinks,
         attendanceUnconfirmed: data.attendanceUnconfirmed,
         status,
         source: 'website' as const,
@@ -180,6 +185,73 @@ export function buildEventOccurrences(classEntries: any[], zeffyData: ZeffyData)
   const zeffyUrls = new Set(zeffyEvents.map(({ registrationUrl }) => registrationUrl).filter(Boolean));
   return [...websiteEvents.filter(({ registrationUrl }) => !registrationUrl || !zeffyUrls.has(registrationUrl)), ...zeffyEvents]
     .sort((a, b) => a.start.getTime() - b.start.getTime());
+}
+
+const MIN_FEATURED_EVENTS = 3;
+const MAX_FEATURED_EVENTS = 15;
+
+const zeffyCampaignSlug = (value?: string) => {
+  if (!value) return undefined;
+  try {
+    const url = new URL(value.trim());
+    if (url.protocol !== 'https:' || !['www.zeffy.com', 'zeffy.com'].includes(url.hostname)) return undefined;
+    return url.pathname.match(/\/ticketing\/([^/]+)\/?$/i)?.[1];
+  } catch {
+    return undefined;
+  }
+};
+
+export function selectFeaturedEvents(
+  events: EventOccurrence[],
+  featuredClassIds: ReadonlySet<string>,
+  featuredZeffyLinks: readonly string[],
+  now = new Date(),
+): EventOccurrence[] {
+  const today = dateKey(now);
+  const featuredCampaigns = new Set(featuredZeffyLinks.map(zeffyCampaignSlug).filter(Boolean));
+  const unique = new Map(events.filter((event) => event.status !== 'cancelled').map((event) => [event.id, event]));
+  const candidates = [...unique.values()]
+    .sort((a, b) => a.start.getTime() - b.start.getTime() || a.id.localeCompare(b.id))
+    .map((event) => ({
+      event,
+      endsOn: dateKey(event.end ?? event.start),
+      editorPick: event.source === 'zeffy'
+        ? featuredCampaigns.has(zeffyCampaignSlug(event.registrationUrl))
+        : featuredClassIds.has(event.id),
+    }));
+
+  const upcomingOn = (day: string) => {
+    const active = candidates.filter(({ event, endsOn }) =>
+      endsOn >= day && (event.status !== 'past' || endsOn < today));
+    return [
+      ...active.slice(0, MIN_FEATURED_EVENTS),
+      ...active.slice(MIN_FEATURED_EVENTS).filter(({ editorPick }) => editorPick),
+    ].slice(0, MAX_FEATURED_EVENTS);
+  };
+
+  // Rebuild each closing day's selection so a recent event gets its grace period
+  // only if it qualified for the homepage when it ended.
+  const closingDay = new Date(`${today}T00:00:00Z`);
+  const graceIds = new Set([1, 2].flatMap((daysAgo) => {
+    const day = new Date(closingDay);
+    day.setUTCDate(day.getUTCDate() - daysAgo);
+    const key = day.toISOString().slice(0, 10);
+    return upcomingOn(key).filter(({ endsOn }) => endsOn === key).map(({ event }) => event.id);
+  }));
+
+  const past = candidates.filter(({ endsOn }) => endsOn < today)
+    .sort((a, b) => b.endsOn.localeCompare(a.endsOn) || b.event.start.getTime() - a.event.start.getTime());
+  const featured = [...upcomingOn(today), ...past.filter(({ event }) => graceIds.has(event.id))]
+    .slice(0, MAX_FEATURED_EVENTS)
+    .map(({ event }) => event);
+
+  const displayedIds = new Set(featured.map(({ id }) => id));
+  return [
+    ...featured,
+    ...past.filter(({ event }) => !displayedIds.has(event.id))
+      .slice(0, Math.max(0, MIN_FEATURED_EVENTS - featured.length))
+      .map(({ event }) => event),
+  ];
 }
 
 export function monthLabel(key: string) {

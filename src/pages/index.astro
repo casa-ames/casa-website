@@ -4,17 +4,20 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Logo from '../components/Logo.astro';
 import ArrowIcon from '../components/ArrowIcon.astro';
 import EventAction from '../components/EventAction.astro';
+import homepageFeatures from '../data/homepage-features.json';
 import zeffyData from '../data/zeffy-events.json';
-import { buildEventOccurrences } from '../utils/eventListings';
+import { buildEventOccurrences, selectFeaturedEvents } from '../utils/eventListings';
 import { publicAsset } from '../utils/publicAsset';
 
 const allClasses = await getCollection('classes');
 const featuredClassIds = new Set(allClasses.filter(({ data }) => data.featured).map(({ id }) => `class-${id}`));
-const events = buildEventOccurrences(allClasses, zeffyData)
-  .filter((event) => event.source === 'zeffy' || featuredClassIds.has(event.id))
-  .filter((event) => event.status !== 'cancelled')
-  .sort((a, b) => Number(a.status === 'past') - Number(b.status === 'past'))
-  .slice(0, 3);
+const now = new Date();
+const events = selectFeaturedEvents(
+  buildEventOccurrences(allClasses, zeffyData, now),
+  featuredClassIds,
+  homepageFeatures.zeffyLinks ?? [],
+  now,
+);
 const heroImages = (await getCollection('gallery'))
   .filter(({ data }) => data.hero)
   .sort((a, b) => a.data.order - b.data.order)

@@ -4,6 +4,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import ArrowIcon from '../components/ArrowIcon.astro';
 import EventAction from '../components/EventAction.astro';
 import EventCalendar from '../components/EventCalendar.astro';
+import EventSocialLinks from '../components/EventSocialLinks.astro';
 import ExpandableEventRows from '../components/ExpandableEventRows.astro';
 import zeffyData from '../data/zeffy-events.json';
 import { buildEventOccurrences } from '../utils/eventListings';
@@ -17,7 +18,11 @@ const fullDescriptions = new Map(await Promise.all(
   }),
 ));
 const events = buildEventOccurrences(classEntries, zeffyData);
-const eventRows = events.map((event) => ({ event, FullDescription: fullDescriptions.get(event.id) }));
+const eventRows = events.map((event) => ({
+  event,
+  FullDescription: fullDescriptions.get(event.id),
+  poster: event.poster || (event.imageLayout === 'original' ? event.image : undefined),
+}));
 const page = await getEntry('pages', 'classes');
 if (!page) throw new Error('Missing classes page content');
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
@@ -59,7 +64,7 @@ const imageSource = (image?: string) => image
     </div>
     {events.length > 0 ? (
       <div class="event-list__rows">
-        {eventRows.map(({ event, FullDescription }) => (
+        {eventRows.map(({ event, FullDescription, poster }) => (
           <article class="event-row" id={event.id} data-expandable-event>
             <figure class:list={['event-row__thumbnail', 'media-frame', { 'event-row__thumbnail--original': event.imageLayout === 'original' }]}>
               <img src={imageSource(event.image)} alt={event.imageAlt || ''} loading="lazy" />
@@ -73,6 +78,7 @@ const imageSource = (image?: string) => image
               <div id={`${event.id}-description`}>
                 <p class:list={['event-row__summary', { 'event-row__summary--has-body': FullDescription }]}>{event.description}</p>
                 {FullDescription && <div class="event-row__body"><FullDescription /></div>}
+                {event.socialLinks && <div class="event-row__social"><EventSocialLinks links={event.socialLinks} /></div>}
               </div>
               <button
                 class="event-row__expand"
@@ -84,8 +90,8 @@ const imageSource = (image?: string) => image
                 <span data-event-toggle-label>Show full description</span>
                 <span aria-hidden="true">＋</span>
               </button>
-              {event.imageLayout === 'original' && event.image && (
-                <a class="text-link event-row__poster-link" href={imageSource(event.image)} target="_blank" rel="noreferrer">View full poster</a>
+              {poster && (
+                <a class="text-link event-row__poster-link" href={imageSource(poster)} target="_blank" rel="noreferrer">View full poster</a>
               )}
             </div>
             <dl class="event-row__details">
@@ -155,7 +161,8 @@ const imageSource = (image?: string) => image
   .event-row__main h3 { margin-bottom: 0.4rem; font-size: 1.15rem; font-weight: 600; letter-spacing: -0.025em; line-height: 1.1; }
   .event-row__summary { display: -webkit-box; overflow: hidden; color: var(--gray-700); font-size: 1rem; line-height: 1.35; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
   .event-row.is-expanded .event-row__summary { display: block; overflow: visible; }
-  .event-row__body, .event-row.is-expanded .event-row__summary--has-body { display: none; }
+  .event-row__body, .event-row__social, .event-row.is-expanded .event-row__summary--has-body { display: none; }
+  .event-row.is-expanded .event-row__social { display: block; }
   .event-row.is-expanded .event-row__body { display: block; color: var(--gray-700); font-size: 1rem; line-height: 1.5; overflow-wrap: anywhere; }
   .event-row__body :global(p) { margin: 0 0 0.55em; }
   .event-row__body :global(p:last-child) { margin-bottom: 0; }

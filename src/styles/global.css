@@ -318,8 +318,6 @@ p:last-child { margin-bottom: 0; }
 .site-footer__social a { display: grid; width: 34px; height: 34px; place-items: center; border: 1px solid var(--gray-700); border-radius: 50%; color: var(--gray-200); transition: border-color var(--motion), color var(--motion); }
 .site-footer__social a:hover { border-color: var(--white); color: var(--white); }
 .site-footer__social svg { width: 17px; height: 17px; fill: currentColor; }
-.site-footer__social svg rect, .site-footer__social svg circle:not(.instagram-dot) { fill: none; stroke: currentColor; stroke-width: 1.8; }
-.site-footer__social .instagram-dot { fill: currentColor; stroke: none; }
 .site-footer__meta, .site-footer__credit { margin: 0; color: var(--gray-500); font-size: 1rem; text-align: right; }
 .site-footer__credit a { color: var(--gray-300); }
 .site-footer__credit a:hover { color: var(--white); }
