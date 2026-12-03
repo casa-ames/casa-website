@@ -110,10 +110,10 @@ const eventImageSource = (image?: string) => image
           </div>
           <dl class="home-class__meta">
             <div><dt>Time</dt><dd>{event.timeLabel}</dd></div>
-            <div><dt>Price</dt><dd>{event.price || 'See registration'}</dd></div>
+            {event.price && <div><dt>Price</dt><dd>{event.price}</dd></div>}
           </dl>
           <div class="home-class__cta">
-            <p class="home-class__status">{statusLabel[event.status]}</p>
+            <p class="home-class__status">{event.attendanceUnconfirmed && event.status === 'upcoming' ? 'Details pending' : statusLabel[event.status]}</p>
             <EventAction
               event={event}
               class="home-class__action"

@@ -19,6 +19,7 @@ export interface EventOccurrence {
   imageAlt?: string;
   imageLayout?: 'square' | 'original';
   registrationUrl?: string;
+  attendanceUnconfirmed?: boolean;
   status: 'upcoming' | 'sold-out' | 'cancelled' | 'past' | 'coming-soon';
   source: 'website' | 'zeffy';
 }
@@ -125,12 +126,13 @@ export function buildEventOccurrences(classEntries: any[], zeffyData: ZeffyData)
         dateLabel: data.dateLabel,
         timeLabel: data.time,
         instructor: data.instructor,
-        price: data.price,
+        price: data.price?.trim() || undefined,
         location: data.location,
         image: data.image,
         imageAlt: data.imageAlt,
         imageLayout: data.imageLayout,
         registrationUrl: data.registrationUrl,
+        attendanceUnconfirmed: data.attendanceUnconfirmed,
         status,
         source: 'website' as const,
       };

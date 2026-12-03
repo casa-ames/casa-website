@@ -1,5 +1,5 @@
 ---
-import { getCollection, getEntry } from 'astro:content';
+import { getCollection, getEntry, render } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ArrowIcon from '../components/ArrowIcon.astro';
 import EventAction from '../components/EventAction.astro';
@@ -10,7 +10,14 @@ import { buildEventOccurrences } from '../utils/eventListings';
 import { publicAsset } from '../utils/publicAsset';
 
 const classEntries = await getCollection('classes');
+const fullDescriptions = new Map(await Promise.all(
+  classEntries.filter((entry) => entry.body?.trim()).map(async (entry) => {
+    const id: string = `class-${entry.id}`;
+    return [id, (await render(entry)).Content] as const;
+  }),
+));
 const events = buildEventOccurrences(classEntries, zeffyData);
+const eventRows = events.map((event) => ({ event, FullDescription: fullDescriptions.get(event.id) }));
 const page = await getEntry('pages', 'classes');
 if (!page) throw new Error('Missing classes page content');
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
@@ -52,7 +59,7 @@ const imageSource = (image?: string) => image
     </div>
     {events.length > 0 ? (
       <div class="event-list__rows">
-        {events.map((event) => (
+        {eventRows.map(({ event, FullDescription }) => (
           <article class="event-row" id={event.id} data-expandable-event>
             <figure class:list={['event-row__thumbnail', 'media-frame', { 'event-row__thumbnail--original': event.imageLayout === 'original' }]}>
               <img src={imageSource(event.image)} alt={event.imageAlt || ''} loading="lazy" />
@@ -63,7 +70,10 @@ const imageSource = (image?: string) => image
             </div>
             <div class="event-row__main">
               <h3>{event.title}</h3>
-              <p id={`${event.id}-description`}>{event.description}</p>
+              <div id={`${event.id}-description`}>
+                <p class:list={['event-row__summary', { 'event-row__summary--has-body': FullDescription }]}>{event.description}</p>
+                {FullDescription && <div class="event-row__body"><FullDescription /></div>}
+              </div>
               <button
                 class="event-row__expand"
                 type="button"
@@ -82,9 +92,9 @@ const imageSource = (image?: string) => image
               <div><dt>Time</dt><dd>{event.timeLabel}</dd></div>
               {event.instructor && <div><dt>Led by</dt><dd>{event.instructor}</dd></div>}
               {event.location && <div><dt>Location</dt><dd>{event.location}</dd></div>}
-              <div><dt>Price</dt><dd>{event.price || 'See registration'}</dd></div>
+              {event.price && <div><dt>Price</dt><dd>{event.price}</dd></div>}
             </dl>
-            <p class="event-row__status">{statusLabel[event.status]}</p>
+            <p class="event-row__status">{event.attendanceUnconfirmed && event.status === 'upcoming' ? 'Details pending' : statusLabel[event.status]}</p>
             <EventAction
               event={event}
               class="event-row__action"
@@ -143,8 +153,13 @@ const imageSource = (image?: string) => image
   .event-row__date span { color: var(--red); font-size: 0.78rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
   .event-row__date strong, .event-row__status { font-size: 1rem; font-weight: 700; letter-spacing: -0.01em; text-transform: uppercase; }
   .event-row__main h3 { margin-bottom: 0.4rem; font-size: 1.15rem; font-weight: 600; letter-spacing: -0.025em; line-height: 1.1; }
-  .event-row__main p { display: -webkit-box; overflow: hidden; color: var(--gray-700); font-size: 1rem; line-height: 1.35; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
-  .event-row.is-expanded .event-row__main p { display: block; overflow: visible; }
+  .event-row__summary { display: -webkit-box; overflow: hidden; color: var(--gray-700); font-size: 1rem; line-height: 1.35; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+  .event-row.is-expanded .event-row__summary { display: block; overflow: visible; }
+  .event-row__body, .event-row.is-expanded .event-row__summary--has-body { display: none; }
+  .event-row.is-expanded .event-row__body { display: block; color: var(--gray-700); font-size: 1rem; line-height: 1.5; overflow-wrap: anywhere; }
+  .event-row__body :global(p) { margin: 0 0 0.55em; }
+  .event-row__body :global(p:last-child) { margin-bottom: 0; }
+  .event-row__body :global(a) { color: var(--black); text-decoration: underline; text-decoration-color: var(--red); text-underline-offset: 0.16em; }
   .event-row__expand { display: inline-flex; align-items: center; gap: 0.35rem; border: 0; padding: 0.65rem 0 0; background: transparent; color: var(--red); font: inherit; font-size: 0.82rem; font-weight: 600; cursor: pointer; }
   .event-row__expand span:last-child { display: inline-block; font-size: 1.05rem; transition: transform var(--motion); }
   .event-row.is-expanded .event-row__expand span:last-child { transform: rotate(45deg); }
