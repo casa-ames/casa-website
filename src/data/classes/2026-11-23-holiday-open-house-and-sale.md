@@ -1,19 +1,20 @@
 ---
 title: Holiday Open House and Sale
 kind: Event
-summary: CASA Artists will be showing and selling their artwork
-dateLabel: NOV 28
+summary: Visit CASA’s studios and shop for original artwork made by CASA artists. Admission is free and no registration is needed.
+dateLabel: DEC 5
 dateStart: 2026-12-05
 dateEnd: 2026-12-05
-time: 10 am - 5 pm
+time: 10 a.m.–5 p.m.
 instructor: CASA Artists
 price: Free
-location: All CASA Studios
-image: /images/casa_holiday26_postcard-web.webp
-imageAlt: Holiday Event Postcard
+location: CASA studios, 130 S. Sheldon Ave., Ames, IA 50014
+image: /images/uploads/casa-holiday-art-sale-2026.webp
+imageAlt: CASA Holiday Art Sale 2026 poster with ceramic ornaments and a dragon mug. Saturday, December 5, 10 a.m. to 5 p.m.
+imageLayout: original
 focusX: 50
 focusY: 50
 status: upcoming
-featured: false
+featured: true
 ---
-Come join us for a merry and bright Holiday Open House and Sale with CASA Artists. Visit the studios,
+Visit the studios and shop for original artwork made by CASA artists. Drop in anytime from 10 a.m. to 5 p.m. on Saturday, December 5, at 130 S. Sheldon Ave., Ames. Admission is free and no registration is needed.

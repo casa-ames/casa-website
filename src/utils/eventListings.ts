@@ -17,6 +17,7 @@ export interface EventOccurrence {
   location?: string;
   image?: string;
   imageAlt?: string;
+  imageLayout?: 'square' | 'original';
   registrationUrl?: string;
   status: 'upcoming' | 'sold-out' | 'cancelled' | 'past' | 'coming-soon';
   source: 'website' | 'zeffy';
@@ -128,6 +129,7 @@ export function buildEventOccurrences(classEntries: any[], zeffyData: ZeffyData)
         location: data.location,
         image: data.image,
         imageAlt: data.imageAlt,
+        imageLayout: data.imageLayout,
         registrationUrl: data.registrationUrl,
         status,
         source: 'website' as const,
