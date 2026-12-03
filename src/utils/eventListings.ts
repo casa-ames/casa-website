@@ -1,5 +1,7 @@
 const timeZone = 'America/Chicago';
 
+export type SocialNetwork = 'facebook' | 'instagram' | 'youtube' | 'other';
+
 export interface EventOccurrence {
   id: string;
   title: string;
@@ -18,7 +20,9 @@ export interface EventOccurrence {
   image?: string;
   imageAlt?: string;
   imageLayout?: 'square' | 'original';
+  poster?: string;
   registrationUrl?: string;
+  socialLinks?: Partial<Record<SocialNetwork, string>>;
   attendanceUnconfirmed?: boolean;
   status: 'upcoming' | 'sold-out' | 'cancelled' | 'past' | 'coming-soon';
   source: 'website' | 'zeffy';
@@ -131,7 +135,9 @@ export function buildEventOccurrences(classEntries: any[], zeffyData: ZeffyData)
         image: data.image,
         imageAlt: data.imageAlt,
         imageLayout: data.imageLayout,
+        poster: data.poster,
         registrationUrl: data.registrationUrl,
+        socialLinks: data.socialLinks,
         attendanceUnconfirmed: data.attendanceUnconfirmed,
         status,
         source: 'website' as const,

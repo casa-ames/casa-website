@@ -37,8 +37,8 @@ Use **Website-only listings** in the CASA Website Editor only when an announceme
 
 1. Open **Website-only listings** and choose **New Website-only listing**.
 2. Enter its public title, summary, dates, time, location and any other applicable information.
-3. Upload a prepared image, add an accessible image description and enter its focal-point settings. Use the square preview because all schedule thumbnails are square.
-4. Select its availability and whether it should appear on the homepage.
+3. Upload a prepared image and add an accessible image description. Use the square preview for photos or **Original proportions** for designs that need to stay fully visible. If you use a separate thumbnail, you can also upload the **Full-size poster**.
+4. Select its availability and whether it should appear on the homepage. To link to an event post or video, paste its URL under **Social media links**. Visitors will see the corresponding icon when they expand the event on the Events page.
 5. Save it and move it through the editorial workflow (**Draft → In Review → Ready → Published**).
 
 ## Review and publish

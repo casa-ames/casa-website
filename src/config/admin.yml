@@ -58,7 +58,19 @@ collections:
       - { label: Show on homepage, name: featured, widget: boolean, default: false }
       - { label: Zeffy registration link, name: registrationUrl, widget: string, required: false }
       - { label: Full description, name: body, widget: markdown, required: false }
+      - label: Social media links
+        name: socialLinks
+        widget: object
+        required: false
+        collapsed: true
+        hint: "Paste links to posts or pages about this event. Visitors will see icons in the full description."
+        fields:
+          - { label: Facebook, name: facebook, widget: string, required: false, pattern: ['^https?://\S+$', 'Enter the full link beginning with https:// or http://.'] }
+          - { label: Instagram, name: instagram, widget: string, required: false, pattern: ['^https?://\S+$', 'Enter the full link beginning with https:// or http://.'] }
+          - { label: YouTube, name: youtube, widget: string, required: false, pattern: ['^https?://\S+$', 'Enter the full link beginning with https:// or http://.'] }
+          - { label: Other social network, name: other, widget: string, required: false, pattern: ['^https?://\S+$', 'Enter the full link beginning with https:// or http://.'] }
       - { label: Attendance details to confirm, name: attendanceUnconfirmed, widget: boolean, default: false, required: false, hint: "Use this when an event date is announced but the time or attendance details are pending. Visitors can ask CASA about the event." }
+      - { label: Full-size poster, name: poster, widget: image, required: false, hint: "Optional. Upload the full poster if the thumbnail uses a separate image.", media_library: { config: { max_file_size: 2097152 } } }
       - label: Image framing
         name: imageLayout
         widget: select

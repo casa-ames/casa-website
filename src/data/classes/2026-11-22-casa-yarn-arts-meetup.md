@@ -10,8 +10,8 @@ location: Fiber Arts Node, Suite 203, 130 S. Sheldon Ave., Ames
 image: /images/uploads/casa-yarn-arts-meetup.webp
 imageAlt: Wooden knitting needles and a burgundy yarn project resting on floral fabric.
 status: past
+socialLinks:
+  facebook: https://www.facebook.com/creativeartistsames/posts/pfbid02XZABs2JAHHAsYfVfEvmjwSzg8k7Tpz2DC2BxmkcKzEgNjhs1kvHvsvWDFJfPALtel
 ---
 
 CASA invited knitters, crocheters, weavers, spinners, and other fiber artists to bring a project and share an afternoon of making and conversation over tea. The meetup was held from 1 to 3 p.m. at the Fiber Arts Node in Suite 203.
-
-[Read CASA’s Yarn Arts Meetup announcement on Facebook](https://www.facebook.com/creativeartistsames/posts/pfbid02XZABs2JAHHAsYfVfEvmjwSzg8k7Tpz2DC2BxmkcKzEgNjhs1kvHvsvWDFJfPALtel)
