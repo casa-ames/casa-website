@@ -16,5 +16,7 @@ focusX: 50
 focusY: 50
 status: upcoming
 featured: true
+socialLinks:
+  instagram: https://www.instagram.com/creative_artists_studio_ames/p/DgeI_eUvgoV/
 ---
 Visit the studios and shop for original artwork made by CASA artists. Drop in anytime from 10 a.m. to 5 p.m. on Saturday, December 5, at 130 S. Sheldon Ave., Ames. Admission is free and no registration is needed.
