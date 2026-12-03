@@ -14,6 +14,7 @@ poster: /images/uploads/casa-25-years-octagon-poster.webp
 status: past
 socialLinks:
   facebook: https://www.facebook.com/photo.php?fbid=1462550256072406
+  instagram: https://www.instagram.com/creative_artists_studio_ames/p/Deh5ukmmstV/
 ---
 
 The Octagon Center for the Arts presented *25 Years of CASA* from October 15 to November 12, 2026. The exhibition featured work by CASA artists. The closing reception took place Thursday, November 12, from 5:30 to 7 p.m. at the Octagon in downtown Ames.
