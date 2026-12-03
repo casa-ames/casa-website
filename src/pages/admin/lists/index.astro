@@ -1,0 +1,61 @@
+---
+import { mailing } from '../../../config/mailing';
+
+const base = import.meta.env.BASE_URL;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Members &amp; mailing lists | CASA Website Editor</title>
+    <link rel="icon" href={`${base}favicon-64.png`} />
+  </head>
+  <body>
+    <main>
+      <a href={`${base}admin/`}>Back to the website editor</a>
+      <h1>Members &amp; mailing lists</h1>
+      <p>Use your authorized Google or Zeffy account. Each service checks your access before you can view or edit contacts.</p>
+
+      <section>
+        <h2>Member roster</h2>
+        <p>Use the restricted CASA Member Roster to update membership and record whether a member wants internal emails.</p>
+        {mailing.roster ? (
+          <a href={mailing.roster} target="_blank" rel="noreferrer">Open member roster in Google Sheets</a>
+        ) : (
+          <>
+            <p>A direct roster link has yet to be set. Search your CASA Google Drive for the roster, or ask the membership coordinator for access.</p>
+            <a href="https://drive.google.com/drive/search?q=CASA%20Member%20Roster" target="_blank" rel="noreferrer">Find the member roster in Google Drive</a>
+          </>
+        )}
+      </section>
+
+      <section>
+        <h2>Internal member emails</h2>
+        <p>Use Google Groups to manage who receives and can send internal announcements. Group managers can invite or remove members. Members can stop email delivery in their subscription settings.</p>
+        <a href={mailing.group ?? 'https://groups.google.com/my-groups'} target="_blank" rel="noreferrer">
+          {mailing.group ? 'Open the CASA members group' : 'Open My Groups in Google Groups'}
+        </a>
+      </section>
+
+      <section>
+        <h2>Public newsletter</h2>
+        <p>In Zeffy, open <strong>Contacts → Lists</strong> to manage newsletter subscribers or <strong>Contacts → Sign-up Forms</strong> to manage the sign-up form. When sending a newsletter, choose the subscription list.</p>
+        <a href={mailing.newsletterAdmin} target="_blank" rel="noreferrer">Open Zeffy</a>
+      </section>
+    </main>
+  </body>
+</html>
+
+<style>
+  body { margin: 0; font: 1rem/1.6 system-ui, sans-serif; color: #171717; background: #fff; }
+  main { width: min(42rem, calc(100% - 2.5rem)); margin: 3rem auto; }
+  h1 { font-size: clamp(2rem, 5vw, 3rem); line-height: 1.15; margin: 1.5rem 0 1rem; }
+  h2 { font-size: 1.35rem; line-height: 1.25; margin: 0; }
+  p { margin: 0.65rem 0; }
+  section { border-top: 1px solid #d4d4d4; margin-top: 1.5rem; padding-top: 1.25rem; }
+  a { color: #9d160e; font-weight: 600; text-underline-offset: 0.15em; }
+  a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+</style>

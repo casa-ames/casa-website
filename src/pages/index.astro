@@ -64,7 +64,7 @@ const eventImageSource = (image?: string) => image
       <div class="home-hero__actions" aria-label="Ways to get involved">
         <a class="button button--red" href={href('/classes/')}>Take a class</a>
         <a class="button button--red" href={href('/studio-space/')}>Find studio space</a>
-        <a class="button button--red" href={href('/contact/')}>Connect with us</a>
+        <a class="button button--red" href={href('/contact/?from=home')}>Connect with us</a>
       </div>
     </div>
   </section>
@@ -120,7 +120,7 @@ const eventImageSource = (image?: string) => image
             <EventAction
               event={event}
               class="home-class__action"
-              contactUrl={`${href('/contact/')}?interest=classes&class=${encodeURIComponent(event.title)}`}
+              contactUrl={`${href('/contact/')}?from=home&interest=classes&class=${encodeURIComponent(event.title)}`}
             />
           </div>
         </article>
@@ -144,7 +144,7 @@ const eventImageSource = (image?: string) => image
   <section class="home-contact black-band">
     <div class="page-shell home-contact__inner">
       <h2>Come make something with us.</h2>
-      <a class="button button--dark" href={href('/contact/')}>Connect with CASA</a>
+      <a class="button button--dark" href={href('/contact/?from=home')}>Connect with CASA</a>
     </div>
   </section>
 </BaseLayout>

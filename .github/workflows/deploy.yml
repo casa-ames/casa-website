@@ -32,6 +32,10 @@ jobs:
         env:
           SITE_URL: ${{ steps.pages.outputs.origin }}
           BASE_PATH: ${{ steps.pages.outputs.base_path || '/' }}
+          CASA_MEMBER_ROSTER_URL: ${{ vars.CASA_MEMBER_ROSTER_URL }}
+          CASA_MEMBERS_GROUP_URL: ${{ vars.CASA_MEMBERS_GROUP_URL }}
+          CASA_NEWSLETTER_ADMIN_URL: ${{ vars.CASA_NEWSLETTER_ADMIN_URL }}
+          CASA_NEWSLETTER_SIGNUP_URL: ${{ vars.CASA_NEWSLETTER_SIGNUP_URL }}
         with:
           path: .
           node-version: 24

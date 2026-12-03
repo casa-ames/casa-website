@@ -66,6 +66,14 @@ This is the durable checklist for preparing the website for CASA ownership and r
 - [ ] Decide how frequently old classes, gallery items, and Formspree submissions should be archived or removed.
 - [ ] Conduct a final accessibility, keyboard, mobile, performance, metadata, and broken-link review.
 
+## Mailing lists
+
+- [ ] Create or identify CASA's member roster in a CASA-owned Google Drive. Set **General access → Restricted** and grant access to named membership coordinators. Keep membership status and internal-email preference separate.
+- [ ] In CASA's Google Workspace, create `members@creativeartistsames.org` with invitation or manager-approved joining, member-only posting and conversation access, and manager-only roster visibility. Permit external members if they use personal addresses. Invite active members who want internal email. On renewal or departure, update both the roster and the group, honoring opt-outs.
+- [ ] In CASA's Zeffy account, create a dedicated newsletter list and connect its public sign-up form. Test signup and unsubscribe before promoting the form. Invite event attendees to that form in the Zeffy confirmation message. Use the dedicated list for newsletters.
+- [ ] Add GitHub Actions repository variables `CASA_MEMBER_ROSTER_URL` (the restricted Google Sheets edit link), `CASA_MEMBERS_GROUP_URL` (the Google Groups link), and `CASA_NEWSLETTER_SIGNUP_URL` (the public Zeffy form). Set `CASA_NEWSLETTER_ADMIN_URL` if staff need a more direct dashboard link. These URLs appear in a static build. Keep access controls at the destination and keep credentials and contact records out of GitHub.
+- [ ] Run **Deploy website** and verify the editor shortcuts with an authorized account and a signed-out browser. Verify the newsletter link on Contact and confirm a web inquiry email shows its source after deployment.
+
 ## Future members area
 
 - [ ] Define what information and tools belong in the private members area.

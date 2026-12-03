@@ -14,7 +14,7 @@ if (!page) throw new Error('Missing studio space page content');
     <div class="space-intro__copy">
       <h1 class="page-heading">{page.data.headingLine1}<br />{page.data.headingLine2}</h1>
       <p class="lead">{page.data.intro}</p>
-      <a class="button button--red" href={`${href('/contact/')}?interest=studio-space`}>Ask about studio space</a>
+      <a class="button button--red" href={href('/contact/?from=studio-space&interest=studio-space')}>Ask about studio space</a>
     </div>
     <figure class="space-intro__image media-frame">
       <img src={`${import.meta.env.BASE_URL}images/studio-space.webp`} alt="Wide view of an actual CASA studio room with shared work tables and artwork" />
@@ -56,7 +56,7 @@ if (!page) throw new Error('Missing studio space page content');
   <section class="space-cta black-band">
     <div class="page-shell space-cta__inner">
       <h2>Need room to make?</h2>
-      <a class="button button--dark" href={`${href('/contact/')}?interest=studio-space`}>Start a conversation <ArrowIcon /></a>
+      <a class="button button--dark" href={href('/contact/?from=studio-space&interest=studio-space')}>Start a conversation <ArrowIcon /></a>
     </div>
   </section>
 </BaseLayout>

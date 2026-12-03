@@ -104,7 +104,7 @@ const imageSource = (image?: string) => image
             <EventAction
               event={event}
               class="event-row__action"
-              contactUrl={`${href('/contact/')}?interest=classes&class=${encodeURIComponent(event.title)}`}
+              contactUrl={`${href('/contact/')}?from=classes&interest=classes&class=${encodeURIComponent(event.title)}`}
             />
           </article>
         ))}
@@ -112,7 +112,7 @@ const imageSource = (image?: string) => image
     ) : (
       <div class="event-list__empty">
         <p>New classes and events are being prepared. Contact CASA to hear what is coming next.</p>
-        <a class="button button--red" href={`${href('/contact/')}?interest=classes`}>Contact CASA</a>
+        <a class="button button--red" href={href('/contact/?from=classes&interest=classes')}>Contact CASA</a>
       </div>
     )}
   </section>
@@ -122,7 +122,7 @@ const imageSource = (image?: string) => image
       <div class="class-help__copy">
         <h2>Not sure where to begin?</h2>
         <p>We’re happy to help you find the right class, event or path. Reach out with your questions.</p>
-        <a class="button button--dark" href={`${href('/contact/')}?interest=classes`}>Ask CASA</a>
+        <a class="button button--dark" href={href('/contact/?from=classes&interest=classes')}>Ask CASA</a>
       </div>
       <figure class="class-help__image media-frame">
         <img src={`${import.meta.env.BASE_URL}images/class-teen.webp`} alt="Young artist working with clay at CASA" loading="lazy" />
