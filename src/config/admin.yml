@@ -55,7 +55,7 @@ collections:
           - { label: Sold out, value: sold-out }
           - { label: Cancelled, value: cancelled }
           - { label: Past, value: past }
-      - { label: Show on homepage, name: featured, widget: boolean, default: false }
+      - { label: Show on homepage, name: featured, widget: boolean, default: false, hint: "The next three dates appear automatically. Turn this on to feature this listing if it is farther out. Aim for five featured listings total." }
       - { label: Zeffy registration link, name: registrationUrl, widget: string, required: false }
       - { label: Full description, name: body, widget: markdown, required: false }
       - label: Social media links
@@ -130,6 +130,21 @@ collections:
       - { label: Vertical focal point, name: focusY, widget: number, value_type: int, min: 0, max: 100, default: 50, required: false, hint: "Use the framing preview in Prepare an image. 0 is the top; 100 is the bottom. Leave blank to center the image." }
       - { label: Display order, name: order, widget: number, value_type: int, min: 1 }
       - { label: Display on About page, name: visible, widget: boolean, default: true }
+
+  - name: homepage-features
+    label: Homepage features
+    files:
+      - label: Featured Zeffy events
+        name: zeffy-events
+        file: src/data/homepage-features.json
+        format: json
+        fields:
+          - label: Zeffy event links
+            name: zeffyLinks
+            widget: list
+            required: false
+            hint: "Paste the public Zeffy registration link for each additional campaign to feature. The next three dates appear automatically. Aim for five featured listings total."
+            field: { label: Public Zeffy event link, name: url, widget: string, pattern: ['^https://(?:www\.)?zeffy\.com/(?:[a-zA-Z]{2}(?:-[a-zA-Z]{2})?/)?ticketing/[^\s]+$', 'Enter the public Zeffy ticketing link.'] }
 
   - name: pages
     label: Page introductions
