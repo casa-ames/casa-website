@@ -1,0 +1,109 @@
+---
+interface Props {
+  id: string;
+  title: string;
+  count: number;
+  emptyMessage: string;
+}
+
+const { id, title, count, emptyMessage } = Astro.props;
+const scrollable = count > 5;
+---
+
+<section class="schedule-group" aria-labelledby={`${id}-title`}>
+  <h3 id={`${id}-title`}>{title}</h3>
+  {count ? (
+    <div class="schedule-window" data-schedule-window={scrollable ? '' : undefined}>
+      <div
+        class="schedule-window__viewport"
+        id={id}
+        data-schedule-viewport
+        tabindex={scrollable ? '0' : undefined}
+        role={scrollable ? 'region' : undefined}
+        aria-label={scrollable ? `${title} list` : undefined}
+      >
+        <div class="schedule-window__items" data-schedule-items><slot /></div>
+      </div>
+      {scrollable && (
+        <input
+          class="schedule-window__scrollbar"
+          type="range" min="0" max="1000" value="0" step="1"
+          aria-label={`Scroll ${title.toLowerCase()}`}
+          aria-controls={id}
+          data-schedule-scrollbar
+          hidden
+        />
+      )}
+    </div>
+  ) : <p class="schedule-group__empty">{emptyMessage}</p>}
+</section>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-schedule-window]').forEach((window) => {
+    const viewport = window.querySelector<HTMLElement>('[data-schedule-viewport]');
+    const items = window.querySelector<HTMLElement>('[data-schedule-items]');
+    const scrollbar = window.querySelector<HTMLInputElement>('[data-schedule-scrollbar]');
+    if (!viewport || !items || !scrollbar) return;
+    const rows = Array.from(items.children);
+
+    const syncScroll = () => {
+      const max = viewport.scrollHeight - viewport.clientHeight;
+      const moreAbove = viewport.scrollTop > 1;
+      const moreBelow = max - viewport.scrollTop > 1;
+      window.toggleAttribute('data-more-above', moreAbove);
+      window.toggleAttribute('data-more-below', moreBelow);
+      scrollbar.hidden = !(moreAbove || moreBelow);
+      scrollbar.value = max > 0 ? String(Math.round(viewport.scrollTop / max * 1000)) : '0';
+    };
+
+    const fitFiveEvents = () => {
+      const bounds = rows.map((row) => row.getBoundingClientRect());
+      const firstFive = bounds[4].bottom - items.getBoundingClientRect().top;
+      // Keep six full rows from fitting when a later set of rows is shorter.
+      const height = bounds.slice(5).reduce((limit, last, index) =>
+        Math.min(limit, last.bottom - bounds[index].top - 1), firstFive);
+      viewport.style.setProperty('--schedule-height', `${Math.floor(height)}px`);
+      syncScroll();
+    };
+
+    window.setAttribute('data-scroll-ready', '');
+    fitFiveEvents();
+    const observer = new ResizeObserver(fitFiveEvents);
+    observer.observe(items);
+    viewport.addEventListener('scroll', syncScroll, { passive: true });
+    scrollbar.addEventListener('input', () => {
+      viewport.scrollTop = (viewport.scrollHeight - viewport.clientHeight) * scrollbar.valueAsNumber / 1000;
+    });
+  });
+
+  const revealLinkedEvent = () => {
+    document.querySelector('[data-expandable-event]:target')?.scrollIntoView({ block: 'nearest' });
+  };
+  requestAnimationFrame(revealLinkedEvent);
+  window.addEventListener('hashchange', revealLinkedEvent);
+</script>
+
+<style>
+  .schedule-group + .schedule-group { margin-top: clamp(2.2rem, 5vw, 4.5rem); }
+  .schedule-group h3 { margin: 0 0 0.75rem; font-size: clamp(1.5rem, 2.3vw, 2.35rem); line-height: 1.15; }
+  .schedule-group__empty { margin: 0; padding-block: 1.1rem; border-top: var(--line); color: var(--gray-700); }
+  .schedule-window { position: relative; }
+  .schedule-window__items { border-top: 1px solid var(--black); }
+  [data-schedule-window] .schedule-window__viewport { max-height: var(--schedule-height, 56rem); overflow-y: auto; }
+  [data-scroll-ready] .schedule-window__viewport { scrollbar-width: none; padding-inline-end: 1.1rem; }
+  [data-scroll-ready] .schedule-window__viewport::-webkit-scrollbar { display: none; }
+  .schedule-window__viewport:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
+  .schedule-window::before, .schedule-window::after { position: absolute; z-index: 1; inset-inline: 0 1.1rem; height: 1.15rem; opacity: 0; pointer-events: none; content: ''; }
+  .schedule-window::before { top: 0; background: linear-gradient(var(--white), transparent); }
+  .schedule-window::after { bottom: 0; background: linear-gradient(transparent, var(--white)); }
+  [data-more-above]::before, [data-more-below]::after { opacity: 1; }
+  .schedule-window__scrollbar {
+    position: absolute; z-index: 2; top: 0; right: 0; width: 0.9rem; height: 100%; margin: 0;
+    writing-mode: vertical-lr; direction: ltr; appearance: none; cursor: ns-resize;
+    background: linear-gradient(var(--gray-200), var(--gray-200)) center / 2px 100% no-repeat;
+  }
+  .schedule-window__scrollbar::-webkit-slider-thumb { appearance: none; width: 5px; height: 1.8rem; border-radius: 5px; background: var(--gray-700); }
+  .schedule-window__scrollbar::-moz-range-thumb { width: 5px; height: 1.8rem; border: 0; border-radius: 5px; background: var(--gray-700); }
+  .schedule-window__scrollbar:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
+  @media (max-width: 580px) { [data-schedule-window] .schedule-window__viewport { max-height: min(var(--schedule-height, 56rem), 74svh); } }
+</style>
