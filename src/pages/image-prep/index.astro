@@ -1,0 +1,372 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#ffffff" />
+    <link rel="icon" type="image/png" href="../favicon-64.png" />
+    <title>Prepare an image — CASA Website Editor</title>
+    <style is:global>
+      :root {
+        --red: #ff0000;
+        --black: #000000;
+        --white: #ffffff;
+        --gray-50: #f7f7f7;
+        --gray-100: #eeeeee;
+        --gray-200: #d8d8d8;
+        --gray-700: #4b4b4b;
+        --font: "Helvetica Neue", Helvetica, Arial, sans-serif;
+      }
+
+      *, *::before, *::after { box-sizing: border-box; }
+
+      html { background: var(--white); color: var(--black); font-family: var(--font); }
+
+      body { margin: 0; min-width: 320px; font-size: 1rem; line-height: 1.45; }
+
+      button, input, select { border-radius: 0; font: inherit; }
+
+      button, a { -webkit-tap-highlight-color: transparent; }
+
+      img { display: block; max-width: 100%; }
+
+      a { color: inherit; }
+
+      :focus-visible { outline: 2px solid var(--red); outline-offset: 4px; }
+
+      .sr-only {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border: 0;
+      }
+
+      .shell { width: min(calc(100% - 2.5rem), 1180px); margin-inline: auto; }
+
+      .topbar {
+        display: flex;
+        min-height: 76px;
+        align-items: center;
+        justify-content: space-between;
+        gap: 2rem;
+        border-bottom: 1px solid var(--gray-200);
+      }
+
+      .brand { display: flex; align-items: center; gap: 0.85rem; text-decoration: none; }
+
+      .brand img { width: 78px; height: 48px; object-fit: contain; }
+
+      .brand span, .back-link { font-size: 1rem; font-weight: 600; }
+
+      .back-link { color: var(--red); text-underline-offset: 0.25em; }
+
+      main { padding-block: clamp(2.75rem, 5vw, 4.5rem); }
+
+      h1 {
+        max-width: 800px;
+        margin: 0;
+        font-size: clamp(3rem, 7vw, 6.8rem);
+        font-weight: 500;
+        letter-spacing: -0.06em;
+        line-height: 0.9;
+      }
+
+      .destination { margin-top: clamp(2rem, 4vw, 3rem); padding-top: 1.5rem; border-top: 1px solid var(--gray-200); }
+
+      .destination fieldset { margin: 0; padding: 0; border: 0; }
+
+      .destination legend { margin-bottom: 1.5rem; font-size: clamp(1.8rem, 3vw, 3rem); font-weight: 500; letter-spacing: -0.04em; }
+
+      .destination-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+
+      .destination-input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+
+      .destination-card {
+        display: grid;
+        min-height: 6.25rem;
+        align-content: space-between;
+        gap: 0.5rem;
+        border: 1px solid var(--gray-200);
+        padding: 1.4rem;
+        cursor: pointer;
+      }
+
+      .destination-card strong { font-size: 1.25rem; }
+
+      .destination-card span { color: var(--gray-700); }
+
+      .destination-input:checked + .destination-card { border-color: var(--red); box-shadow: inset 0 0 0 1px var(--red); }
+
+      .destination-input:focus-visible + .destination-card { outline: 2px solid var(--red); outline-offset: 4px; }
+
+      .workspace { display: grid; grid-template-columns: minmax(280px, 0.7fr) minmax(0, 1.3fr); gap: clamp(2rem, 5vw, 5rem); margin-top: clamp(2rem, 4vw, 3.5rem); padding-top: clamp(1.5rem, 3vw, 2.5rem); border-top: 1px solid var(--gray-200); }
+
+      .controls { align-self: start; }
+
+      .field { margin-bottom: 2rem; }
+
+      .field label, .field legend { display: block; margin-bottom: 0.65rem; font-weight: 700; }
+
+      #shape-tip { font-weight: 400; color: var(--gray-700); }
+
+      .orientation { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; margin: 0.9rem 0 0; padding: 0; border: 0; }
+
+      .orientation legend { margin-bottom: 0.3rem; }
+
+      .orientation label { margin: 0; font-weight: 400; }
+
+      .orientation input { accent-color: var(--red); }
+
+      .field small { display: block; margin-top: 0.6rem; color: var(--gray-700); }
+
+      .file-input { width: 100%; border: 1px solid var(--black); padding: 1rem; background: var(--white); }
+
+      select { width: 100%; min-height: 3.25rem; border: 1px solid var(--black); padding: 0.75rem 2.5rem 0.75rem 0.9rem; background: var(--white); color: var(--black); }
+
+      .button {
+        display: inline-flex;
+        min-height: 3.25rem;
+        align-items: center;
+        justify-content: center;
+        border: 1px solid var(--red);
+        padding: 0.9rem 1.55rem;
+        background: var(--red);
+        color: var(--white);
+        font-weight: 700;
+        line-height: 1;
+        text-decoration: none;
+        text-transform: uppercase;
+        cursor: pointer;
+      }
+
+      .button:hover { border-color: var(--black); background: var(--black); }
+
+      .button[aria-disabled="true"] { border-color: var(--gray-200); background: var(--gray-200); color: var(--gray-700); cursor: not-allowed; pointer-events: none; }
+
+      .privacy { margin-top: 1.5rem; padding-left: 1rem; border-left: 3px solid var(--red); color: var(--gray-700); }
+
+      .status { min-height: 1.5em; margin-top: 1.5rem; font-weight: 600; }
+
+      .status[data-state="error"] { color: #a00000; }
+
+      .preview-panel { min-width: 0; }
+
+      .empty-state { display: grid; min-height: 430px; place-items: center; border: 1px dashed var(--gray-200); background: var(--gray-50); color: var(--gray-700); text-align: center; }
+
+      .result[hidden], .empty-state[hidden] { display: none; }
+
+      .crop-stage {
+        --frame-ratio: 1;
+        position: relative;
+        overflow: hidden;
+        width: min(100%, calc(var(--frame-ratio) * min(56svh, 34rem)));
+        aspect-ratio: var(--frame-ratio);
+        margin-inline: auto;
+        background: var(--gray-100);
+        cursor: grab;
+        touch-action: none;
+        user-select: none;
+      }
+
+      .crop-stage:active { cursor: grabbing; }
+
+      .preview-image { position: absolute; max-width: none; pointer-events: none; }
+
+      .crop-grid {
+        position: absolute;
+        inset: 0;
+        border: 1px solid rgb(255 255 255 / 85%);
+        box-shadow: inset 0 0 0 1px rgb(0 0 0 / 25%);
+        pointer-events: none;
+      }
+
+      .crop-grid span {
+        position: absolute;
+        background: rgb(255 255 255 / 72%);
+        box-shadow: 0 0 2px rgb(0 0 0 / 55%);
+      }
+
+      .crop-grid span:nth-child(-n + 2) { inset-block: 0; width: 1px; }
+      .crop-grid span:nth-child(n + 3) { inset-inline: 0; height: 1px; }
+      .crop-grid span:nth-child(1) { left: calc(100% / 3); }
+      .crop-grid span:nth-child(2) { left: calc(200% / 3); }
+      .crop-grid span:nth-child(3) { top: calc(100% / 3); }
+      .crop-grid span:nth-child(4) { top: calc(200% / 3); }
+
+      .preview-guidance { margin: 0 0 0.8rem; color: var(--gray-700); }
+
+      .zoom-controls {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 0.65rem 1rem;
+        margin: 1rem 0;
+      }
+
+      .zoom-controls label { font-weight: 700; }
+
+      .zoom-controls input { min-width: 5rem; flex: 1; accent-color: var(--red); }
+
+      .reset-button {
+        min-height: 2.75rem;
+        border: 0;
+        padding-inline: 0.4rem;
+        background: transparent;
+        color: var(--black);
+        text-decoration: underline;
+        text-underline-offset: 0.2em;
+        cursor: pointer;
+      }
+
+      .result-meta { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 1px; background: var(--gray-200); gap: 1px; }
+
+      .stat { min-width: 0; padding: 0.85rem; background: var(--white); }
+
+      .stat span { display: block; color: var(--gray-700); font-size: 0.9rem; }
+
+      .stat strong { display: block; margin-top: 0.2rem; font-size: 1rem; overflow-wrap: anywhere; }
+
+      .result-actions { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-top: 1rem; }
+
+      .result-actions p { margin: 0; color: var(--gray-700); overflow-wrap: anywhere; }
+
+      .steps { margin: clamp(2rem, 4vw, 3rem) 0 0; }
+
+      .steps h2 { margin: 0 0 1.5rem; font-size: clamp(1.8rem, 3vw, 3rem); font-weight: 500; letter-spacing: -0.04em; }
+
+      .steps ol { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; margin: 0; padding-left: 1.3rem; }
+
+      .steps li { padding-left: 0.4rem; }
+
+      [hidden] { display: none !important; }
+
+      @media (max-width: 800px) {
+        .workspace { grid-template-columns: 1fr; gap: 1rem; }
+        .steps ol { grid-template-columns: 1fr; gap: 1rem; }
+      }
+
+      @media (max-width: 560px) {
+        .shell { width: min(calc(100% - 2rem), 1180px); }
+        .topbar { align-items: flex-start; flex-direction: column; justify-content: center; gap: 0.25rem; padding-block: 1rem; }
+        .brand img { width: 64px; }
+        .destination-card { padding: 0.85rem; }
+        .result-actions { align-items: stretch; flex-direction: column; }
+        .button { width: 100%; }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="shell topbar">
+      <a class="brand" href="../admin/" aria-label="Return to the CASA Website Editor">
+        <img src="../images/casa-logo-source.jpg" alt="" />
+        <span>Website Editor</span>
+      </a>
+      <a class="back-link" href="../admin/">Return to editor</a>
+    </header>
+
+    <main class="shell">
+      <section class="intro" aria-labelledby="page-title">
+        <h1 id="page-title">Prepare an image.</h1>
+      </section>
+
+      <section class="steps" aria-labelledby="steps-title">
+        <h2 id="steps-title">Prepare an image in three steps</h2>
+        <ol>
+          <li>Choose a destination and select your image.</li>
+          <li>Choose a shape, then drag and zoom to frame the image.</li>
+          <li>Download the crop and upload it to your chosen destination.</li>
+        </ol>
+      </section>
+
+      <section class="destination" aria-labelledby="destination-title">
+        <fieldset>
+          <legend id="destination-title">Where will this image go?</legend>
+          <div class="destination-options">
+            <div>
+              <input class="destination-input" id="destination-website" name="destination" type="radio" value="website" checked />
+              <label class="destination-card" for="destination-website">
+                <strong>CASA website</strong>
+                <span>Choose your crop · Larger files become WebP</span>
+              </label>
+            </div>
+            <div>
+              <input class="destination-input" id="destination-zeffy" name="destination" type="radio" value="zeffy" />
+              <label class="destination-card" for="destination-zeffy">
+                <strong>Zeffy event</strong>
+                <span>Square crop · JPG · up to 1,200 × 1,200 pixels</span>
+              </label>
+            </div>
+          </div>
+        </fieldset>
+      </section>
+
+      <section class="workspace" aria-label="Image preparation workspace">
+        <div class="controls">
+          <div class="field">
+            <label for="source-image">Choose an image</label>
+            <input class="file-input" id="source-image" name="source-image" type="file" accept="image/jpeg,image/png,image/webp" />
+            <small>JPG, PNG or WebP. The original file stays on this device.</small>
+          </div>
+
+          <div class="field">
+            <label for="frame-shape">Framing preview <span id="shape-tip">(Square is recommended for most images, except banners.)</span></label>
+            <select id="frame-shape" name="frame-shape" aria-describedby="frame-help">
+              <option value="square">Square (1:1)</option>
+              <option value="3:4">3:4</option>
+              <option value="4:5">4:5</option>
+              <option value="2:3">2:3</option>
+              <option value="banner">Banner (5:2)</option>
+              <option value="original">Original proportions</option>
+            </select>
+            <fieldset class="orientation" id="orientation" hidden>
+              <legend>Orientation</legend>
+              <label><input type="radio" name="orientation" value="horizontal" /> Horizontal</label>
+              <label><input type="radio" name="orientation" value="vertical" checked /> Vertical</label>
+            </fieldset>
+            <small id="frame-help">The download will use the exact crop you see in the preview.</small>
+          </div>
+
+          <p class="privacy">The image is prepared on your device.</p>
+        </div>
+
+        <div class="preview-panel">
+          <div class="empty-state" id="empty-state">
+            <p>Choose an image to start framing.</p>
+          </div>
+
+          <section class="result" id="result" aria-labelledby="result-title" hidden>
+            <h2 id="result-title" class="sr-only">Prepared image preview</h2>
+            <p class="preview-guidance" id="preview-guidance">Drag to reposition the image. You can also focus the preview and use the arrow keys.</p>
+            <div class="crop-stage" id="crop-stage" tabindex="0" role="group" aria-label="Crop preview" aria-describedby="preview-guidance">
+              <img class="preview-image" id="preview" alt="" draggable="false" />
+              <div class="crop-grid" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+            </div>
+            <div class="zoom-controls">
+              <label for="zoom">Zoom</label>
+              <input id="zoom" type="range" min="1" max="8" step="any" value="1" />
+              <button class="reset-button" id="reset" type="button">Reset framing</button>
+            </div>
+            <div class="result-meta">
+              <div class="stat"><span>Original</span><strong id="original-stat">—</strong></div>
+              <div class="stat"><span>Download</span><strong id="prepared-stat">—</strong></div>
+            </div>
+            <div class="result-actions">
+              <p id="output-name"></p>
+              <a class="button" id="download" download aria-disabled="true">Download image</a>
+            </div>
+          </section>
+          <p class="status" id="status" role="status"></p>
+        </div>
+      </section>
+
+    </main>
+
+    <script src="../../scripts/image-prep.ts"></script>
+  </body>
+</html>

@@ -12,6 +12,7 @@
     "check": "astro check"
   },
   "dependencies": {
+    "@jsquash/webp": "^1.5.0",
     "astro": "^6.0.0"
   },
   "devDependencies": {

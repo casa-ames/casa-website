@@ -23,9 +23,11 @@ For anything that uses Zeffy registration, enter the information **once in Zeffy
 5. Create the ticket or registration type, including its price and available quantity. For a free class, enter a ticket price of `0` rather than leaving the price blank.
 6. Add only the attendee questions CASA genuinely needs.
 7. Review the confirmation message, reminder settings, sales closing time, cancellation information and any additional-donation option.
-8. Preview the event on both desktop and mobile, then complete the builder until Zeffy shows the confirmation that the campaign has been created.
-9. Publish the campaign and open its public page once to confirm that registration works.
-10. Allow up to four hours for it to appear on the CASA website calendar. A website administrator can also run the **Deploy website** workflow in GitHub for an immediate refresh.
+8. Preview the event on desktop and mobile. For a practice run, stop before the final confirmation.
+9. For a real event, complete the builder to publish the campaign. Open the public form and verify the registration details.
+10. The CASA website calendar refreshes about every four hours. A website administrator can also run the **Deploy website** workflow in GitHub for an immediate refresh.
+
+For a schedule such as the first Friday of each month, go to **Date and time**, leave the first date set to **Occurs once**, and choose **Add another date** for each meeting in the same campaign. Enter all 12 dates once the year's schedule is confirmed. [Zeffy’s multi-date instructions](https://support.zeffy.com/setting-up-an-event-with-multiple-dates-and-times-h4jnl)
 
 For the current Zeffy interface, see [Configuring an Event Campaign](https://support.zeffy.com/configuring-an-event-campaign-on-zeffy-rd9ar) and [How to Find Your Campaign’s Share Link](https://support.zeffy.com/how-to-find-your-campaigns-share-link-p6cug).
 
@@ -37,7 +39,7 @@ Use **Website-only listings** in the CASA Website Editor for drop-ins and announ
 
 1. Open **Website-only listings** and choose **New Website-only listing**.
 2. Enter its title, summary, **Event date**, time and location. For an event that spans multiple days, also enter the **End date**. The website formats the date shown to visitors. Leave **Price** blank to omit it from the listing.
-3. Upload a prepared image and add an accessible image description. Use the square preview for photos or **Original proportions** for designs that need to stay fully visible. If you use a separate thumbnail, you can also upload the **Full-size poster**.
+3. Open **Prepare an image** beside the image field, then upload the downloaded crop and add an accessible image description. Use a square crop for most photos. For a poster, choose **Original proportions** in the tool and in the listing’s **Image framing**. You can also attach a **Full-size poster** alongside a separate thumbnail.
 4. Select its availability. To link to an event post or video, paste its URL under **Social media links**. Visitors will see the corresponding icon when they expand the event on the Events page.
 5. Save it and move it through the editorial workflow (**Draft → In Review → Ready → Published**).
 
@@ -72,12 +74,11 @@ For a website-only listing, open it in the editor, make the change, and pass it 
 The **Image library** indexes CASA photographs used throughout the website. Existing photographs can be selected again from the image field’s media browser without uploading a duplicate.
 
 1. Open **Image library** and choose **New Image**.
-2. Add a short caption, an accessible image description, the image and the appropriate category.
-3. Enter the horizontal and vertical focal-point numbers copied from **Prepare an image**. Preview both a wide frame and a thumbnail when the photograph may appear in more than one place.
-4. Set a display-order number. Lower numbers appear earlier.
-5. Turn on **Show on About page** only for a small, curated selection. The first selected image becomes the large introductory image there.
-6. Turn on **Show in homepage hero** for photographs that should join the seven-second homepage rotation. Keep approximately 5–7 strong images selected and include a balance of close artwork details, people and wider views.
-7. Move the image through the editorial workflow (**Draft → In Review → Ready → Published**) and verify the relevant public page after deployment.
+2. Add a short caption, an accessible image description, the prepared image and the appropriate category.
+3. Set a display-order number. Lower numbers appear earlier.
+4. Turn on **Show on About page** only for a small, curated selection. The first selected image becomes the large introductory image there.
+5. Turn on **Show in homepage hero** for photographs that should join the seven-second homepage rotation. Keep approximately 5–7 strong images selected and include a balance of close artwork details, people and wider views.
+6. Move the image through the editorial workflow (**Draft → In Review → Ready → Published**) and verify the relevant public page after deployment.
 
 Only upload photographs CASA owns or has permission to publish. Do not upload private documents, contact lists, financial records, identification or images without confirmed usage rights.
 
@@ -88,46 +89,22 @@ Use an external gallery link for a substantial exhibition, publication, photoboo
 1. Open **External galleries** and choose **New External gallery**.
 2. Add its title, brief description, public `https://` URL and link label.
 3. Upload a representative thumbnail image and add a concise description of what is visibly shown.
-4. Enter the horizontal and vertical focal-point numbers copied from **Prepare an image**.
-5. Set a display order and turn on **Display on About page**.
-6. Move the link through the editorial workflow (**Draft → In Review → Ready → Published**), then test it from the public About page.
+4. Set a display order and turn on **Display on About page**.
+5. Move the link through the editorial workflow (**Draft → In Review → Ready → Published**), then test it from the public About page.
 
 External links should lead directly to public, reputable pages and should be reviewed periodically for availability.
 
 ## Image preparation
 
-Keep the CASA website gallery highly curated—approximately 20–30 excellent photographs rather than a comprehensive archive. Favor images that collectively show the studios, artists, artwork, learning and community. For larger bodies of work, add an external gallery link, such as the existing CASA 25th Anniversary photobook.
+Open **Prepare an image** beside an image field or from the red button at the lower right of the website editor. Both open the tool in a separate tab, so you can keep editing your draft. The tool also works [without signing in](https://www.creativeartistsames.org/image-prep/).
 
-Open **Prepare an image** from the red button at the lower-right corner of the CASA website editor. You can also open `https://www.creativeartistsames.org/image-prep/` directly. The tool first asks where the photograph will be used.
+1. Choose **CASA website** or **Zeffy event**, then select a JPG, PNG, or WebP.
+2. Drag and zoom to frame the image. For CASA, use **Square** for most photos, **Banner** for wide headers, or **Original proportions** for a full poster. Leave a little room around faces and artwork. Zeffy uses a square crop.
+3. Choose **Download image** and upload the file to the appropriate image field. For Zeffy, upload the JPG as the campaign banner. The CASA calendar imports that image with the event.
 
-### Prepare an image for the CASA website
+The download uses the crop shown in the tool. CASA images under 1 MB keep their format. Larger images become WebP. The tool never enlarges the pixels and caps each download at 1.5 MB. Zeffy JPGs are limited to 1,200 × 1,200 pixels. Check the finished page on desktop and mobile after publishing.
 
-1. Choose **CASA website**, then choose the original JPG, PNG or WebP from your computer.
-2. Choose a framing preview that resembles the intended placement. The square option matches event thumbnails, the 4:3 option matches gallery thumbnails, and the wide option is useful for banners and wide gallery arrangements.
-3. Drag the photograph within the preview—or use the horizontal and vertical sliders—until faces and other important details sit comfortably inside the frame. The faint inner rectangle is a conservative safe area for important subjects.
-4. Try any other framing shapes in which the photograph may appear. The preview does not permanently crop the photograph.
-5. Choose **Copy focal point**, then choose **Download WebP**.
-6. Return to the CASA editor, upload the newly downloaded file ending in `-web.webp`, and enter the two focal-point numbers. Do not upload the large original.
-
-### Prepare an image for a Zeffy event
-
-1. Choose **Zeffy event**, then choose the original JPG, PNG or WebP from your computer.
-2. Drag the photograph within the square preview—or use the sliders—until the important subject is comfortably framed.
-3. Choose **Download JPG**. The file ending in `-zeffy.jpg` is a square image no larger than 1,200 × 1,200 pixels.
-4. Upload that JPG as the campaign banner in Zeffy. Do not create a duplicate event or upload the image again in the CASA editor; the website imports the Zeffy event and displays that same square crop in the schedule.
-
-The tool works entirely in the browser: the original is not sent anywhere. CASA website images are resized, compressed and converted to WebP before they reach GitHub. Zeffy images are converted to a square JPG and remain hosted by Zeffy. The CASA editor rejects files larger than 2 MB as an additional safeguard.
-
-For CASA website images, the downloaded WebP retains the complete photograph rather than permanently cutting away its edges. The focal-point settings tell the website how to position that image whenever a layout needs to crop it. This makes the same image reusable while helping prevent faces from being cut off awkwardly.
-
-Use these practical defaults:
-
-- For the CASA editor, use the WebP produced by the preparation tool; for Zeffy, use its square JPG.
-- Class and gallery photographs are limited to 2,400 pixels on the longest side.
-- Zeffy campaign images are square JPG files limited to 1,200 × 1,200 pixels.
-- The tool aims for approximately 1 MB or less while retaining good visual quality.
-- Clear, descriptive filenames without confidential information.
-- A concise description of the visible subject and activity for screen-reader users; do not repeat the caption word for word.
+Keep the CASA gallery to roughly 20–30 strong photos of the studios, artists and artwork. For larger collections, use an external gallery link like the CASA 25th Anniversary photobook.
 
 ## Edit page introductions
 
