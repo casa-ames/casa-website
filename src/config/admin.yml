@@ -41,10 +41,10 @@ collections:
       - { label: Instructor, name: instructor, widget: string }
       - { label: Price, name: price, widget: string, required: false, hint: "Leave blank to omit the price from the listing." }
       - { label: Location, name: location, widget: string }
-      - { label: Image, name: image, widget: image, hint: "Use [Prepare an image](__IMAGE_PREP_PATH__) first. Choose CASA website, check the square preview, and upload the downloaded WebP—not the original.", media_library: { config: { max_file_size: 2097152 } } }
+      - { label: Image, name: image, widget: image, hint: "[**Prepare an image**](__IMAGE_PREP_PATH__) (opens in a new tab). Choose CASA website and download the crop to attach here. Square works best for most event photos.", media_library: { config: { max_file_size: 1500000 } } }
       - { label: Image description, name: imageAlt, widget: string, hint: "Describe what is visibly happening for screen-reader users." }
-      - { label: Horizontal focal point, name: focusX, widget: number, value_type: int, min: 0, max: 100, default: 50, required: false, hint: "Use the framing preview in Prepare an image. 0 is the far left; 100 is the far right. Leave blank to center the image." }
-      - { label: Vertical focal point, name: focusY, widget: number, value_type: int, min: 0, max: 100, default: 50, required: false, hint: "Use the framing preview in Prepare an image. 0 is the top; 100 is the bottom. Leave blank to center the image." }
+      - { label: Horizontal focal point, name: focusX, widget: hidden, required: false }
+      - { label: Vertical focal point, name: focusY, widget: hidden, required: false }
       - label: Status
         name: status
         widget: select
@@ -68,7 +68,7 @@ collections:
           - { label: YouTube, name: youtube, widget: string, required: false, pattern: ['^https?://\S+$', 'Enter the full link beginning with https:// or http://.'] }
           - { label: Other social network, name: other, widget: string, required: false, pattern: ['^https?://\S+$', 'Enter the full link beginning with https:// or http://.'] }
       - { label: Attendance details to confirm, name: attendanceUnconfirmed, widget: boolean, default: false, required: false, hint: "Use this when an event date is announced but the time or attendance details are pending. Visitors can ask CASA about the event." }
-      - { label: Full-size poster, name: poster, widget: image, required: false, hint: "Optional. Upload the full poster if the thumbnail uses a separate image.", media_library: { config: { max_file_size: 2097152 } } }
+      - { label: Full-size poster, name: poster, widget: image, required: false, hint: "[**Prepare an image**](__IMAGE_PREP_PATH__) (opens in a new tab). Choose Original proportions to keep the full poster visible.", media_library: { config: { max_file_size: 1500000 } } }
       - label: Image framing
         name: imageLayout
         widget: select
@@ -91,9 +91,9 @@ collections:
     fields:
       - { label: Caption, name: caption, widget: string }
       - { label: Image description, name: alt, widget: string, hint: "Describe what is visibly happening for screen-reader users." }
-      - { label: Image, name: image, widget: image, hint: "Use [Prepare an image](__IMAGE_PREP_PATH__) first. Upload the downloaded WebP, not the original.", media_library: { config: { max_file_size: 2097152 } } }
-      - { label: Horizontal focal point, name: focusX, widget: number, value_type: int, min: 0, max: 100, default: 50, required: false, hint: "Use the framing preview in Prepare an image. 0 is the far left; 100 is the far right. Leave blank to center the image." }
-      - { label: Vertical focal point, name: focusY, widget: number, value_type: int, min: 0, max: 100, default: 50, required: false, hint: "Use the framing preview in Prepare an image. 0 is the top; 100 is the bottom. Leave blank to center the image." }
+      - { label: Image, name: image, widget: image, hint: "[**Prepare an image**](__IMAGE_PREP_PATH__) (opens in a new tab). Choose CASA website and download the crop to attach here.", media_library: { config: { max_file_size: 1500000 } } }
+      - { label: Horizontal focal point, name: focusX, widget: hidden, required: false }
+      - { label: Vertical focal point, name: focusY, widget: hidden, required: false }
       - label: Category
         name: category
         widget: select
@@ -122,10 +122,10 @@ collections:
       - { label: Description, name: description, widget: text }
       - { label: External URL, name: url, widget: string, hint: "Paste the public https:// link visitors should open." }
       - { label: Link label, name: linkLabel, widget: string, default: "View gallery" }
-      - { label: Thumbnail image, name: image, widget: image, hint: "Use [Prepare an image](__IMAGE_PREP_PATH__) and choose CASA website. Upload the downloaded WebP.", media_library: { config: { max_file_size: 2097152 } } }
+      - { label: Thumbnail image, name: image, widget: image, hint: "[**Prepare an image**](__IMAGE_PREP_PATH__) (opens in a new tab). Choose CASA website and download the crop to attach here.", media_library: { config: { max_file_size: 1500000 } } }
       - { label: Thumbnail description, name: imageAlt, widget: string, hint: "Briefly describe the visible thumbnail for screen-reader users." }
-      - { label: Horizontal focal point, name: focusX, widget: number, value_type: int, min: 0, max: 100, default: 50, required: false, hint: "Use the framing preview in Prepare an image. 0 is the far left; 100 is the far right. Leave blank to center the image." }
-      - { label: Vertical focal point, name: focusY, widget: number, value_type: int, min: 0, max: 100, default: 50, required: false, hint: "Use the framing preview in Prepare an image. 0 is the top; 100 is the bottom. Leave blank to center the image." }
+      - { label: Horizontal focal point, name: focusX, widget: hidden, required: false }
+      - { label: Vertical focal point, name: focusY, widget: hidden, required: false }
       - { label: Display order, name: order, widget: number, value_type: int, min: 1 }
       - { label: Display on About page, name: visible, widget: boolean, default: true }
 
