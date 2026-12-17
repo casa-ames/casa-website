@@ -36,7 +36,7 @@ After the refresh, open the public **Events** page. Confirm that every occurrenc
 Use **Website-only listings** in the CASA Website Editor only when an announcement should appear in the schedule but has no Zeffy campaign—for example, an informational open house without registration. Do not duplicate an event already maintained in Zeffy.
 
 1. Open **Website-only listings** and choose **New Website-only listing**.
-2. Enter its public title, summary, dates, time, location and any other applicable information.
+2. Enter its title, summary, **Event date**, time and location. For an event that spans multiple days, also enter the **End date**. The website formats the date shown to visitors.
 3. Upload a prepared image and add an accessible image description. Use the square preview for photos or **Original proportions** for designs that need to stay fully visible. If you use a separate thumbnail, you can also upload the **Full-size poster**.
 4. Select its availability. To link to an event post or video, paste its URL under **Social media links**. Visitors will see the corresponding icon when they expand the event on the Events page.
 5. Save it and move it through the editorial workflow (**Draft → In Review → Ready → Published**).

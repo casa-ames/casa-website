@@ -8,7 +8,6 @@ const classes = defineCollection({
     title: z.string(),
     kind: z.enum(['Class', 'Event']).default('Class'),
     summary: z.string(),
-    dateLabel: z.string(),
     dateStart: z.union([z.string(), z.date()]),
     dateEnd: z.union([z.string(), z.date()]).optional(),
     time: z.string(),

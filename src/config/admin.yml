@@ -24,7 +24,7 @@ collections:
     extension: md
     format: frontmatter
     slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
-    summary: "{{title}} — {{dateLabel}}"
+    summary: "{{title}} — {{dateStart}}"
     sortable_fields: [dateStart, title, status]
     fields:
       - { label: Title, name: title, widget: string }
@@ -35,9 +35,8 @@ collections:
         options: [Event, Class]
         hint: "Choose Event for demonstrations, open houses and gatherings. Choose Class for instruction-focused listings."
       - { label: Short summary, name: summary, widget: text }
-      - { label: Display date, name: dateLabel, widget: string, hint: "Example: SEP 8–29" }
-      - { label: Start date, name: dateStart, widget: datetime, date_format: YYYY-MM-DD, time_format: false, format: YYYY-MM-DD }
-      - { label: End date, name: dateEnd, widget: datetime, date_format: YYYY-MM-DD, time_format: false, format: YYYY-MM-DD, required: false }
+      - { label: Event date, name: dateStart, widget: datetime, date_format: YYYY-MM-DD, time_format: false, format: YYYY-MM-DD, hint: "Enter the first day of the event. The website formats the displayed date automatically." }
+      - { label: End date, name: dateEnd, widget: datetime, date_format: YYYY-MM-DD, time_format: false, format: YYYY-MM-DD, required: false, hint: "Leave blank for a one-day event." }
       - { label: Time, name: time, widget: string }
       - { label: Instructor, name: instructor, widget: string }
       - { label: Price, name: price, widget: string, required: false, hint: "Leave blank to hide the price. Use Zeffy for events that collect payment." }
