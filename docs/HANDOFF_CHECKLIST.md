@@ -62,6 +62,7 @@ This is the durable checklist for preparing the website for CASA ownership and r
 
 - [ ] Establish who at CASA owns class updates, gallery updates, inquiries, and account administration.
 - [x] Write a staff guide for Zeffy events, class publishing, gallery management, external links, images, and archiving.
+- [ ] Refresh the event training PDFs and screenshots for the single Event date field, optional End date and Price, Show on homepage (featured), and the Zeffy-first registration workflow.
 - [x] Set a provisional image-size and accessible-description standard for future uploads.
 - [ ] Decide how frequently old classes, gallery items, and Formspree submissions should be archived or removed.
 - [ ] Conduct a final accessibility, keyboard, mobile, performance, metadata, and broken-link review.

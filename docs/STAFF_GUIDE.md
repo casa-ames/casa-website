@@ -33,10 +33,10 @@ After the refresh, open the public **Events** page. Confirm that every occurrenc
 
 ### Add a website-only listing
 
-Use **Website-only listings** in the CASA Website Editor only when an announcement should appear in the schedule but has no Zeffy campaign—for example, an informational open house without registration. Do not duplicate an event already maintained in Zeffy.
+Use **Website-only listings** in the CASA Website Editor for drop-ins and announcements without registration. Create events that need paid tickets or free RSVPs directly in Zeffy.
 
 1. Open **Website-only listings** and choose **New Website-only listing**.
-2. Enter its title, summary, **Event date**, time and location. For an event that spans multiple days, also enter the **End date**. The website formats the date shown to visitors.
+2. Enter its title, summary, **Event date**, time and location. For an event that spans multiple days, also enter the **End date**. The website formats the date shown to visitors. Leave **Price** blank to omit it from the listing.
 3. Upload a prepared image and add an accessible image description. Use the square preview for photos or **Original proportions** for designs that need to stay fully visible. If you use a separate thumbnail, you can also upload the **Full-size poster**.
 4. Select its availability. To link to an event post or video, paste its URL under **Social media links**. Visitors will see the corresponding icon when they expand the event on the Events page.
 5. Save it and move it through the editorial workflow (**Draft → In Review → Ready → Published**).
@@ -45,7 +45,7 @@ Use **Website-only listings** in the CASA Website Editor only when an announceme
 
 The homepage automatically shows the next three dates from the Events page. Aim for **five featured listings or fewer** in total. The site can show up to 15, with upcoming dates given priority.
 
-- **Website-only listing.** Turn on **Show on homepage** in the event’s editor entry.
+- **Website-only listing.** Turn on **Show on homepage (featured)** in the event’s editor entry.
 - **Zeffy listing.** Open **Homepage features → Featured Zeffy events** and paste the public registration link. A recurring campaign can feature multiple dates.
 
 Publish additions through the editorial workflow (**Draft → In Review → Ready → Published**). A featured event stays on the homepage for two calendar days after its last date in Ames. The next scheduled refresh updates the list. If fewer than three listings are available, the most recent past events fill the open spots and are marked **Past**.
