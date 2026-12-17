@@ -68,11 +68,25 @@ const dateKey = (date: Date) => {
 
 const monthKey = (date: Date) => dateKey(date).slice(0, 7);
 
-const eventDateLabel = (date: Date) => new Intl.DateTimeFormat('en-US', {
+const eventDateFormatter = new Intl.DateTimeFormat('en-US', {
   timeZone,
   month: 'short',
   day: 'numeric',
-}).format(date).toUpperCase();
+});
+
+const eventDateLabel = (start: Date, end?: Date) => {
+  const startLabel = eventDateFormatter.format(start).toUpperCase();
+  if (!end) return startLabel;
+
+  const startDay = dateKey(start);
+  const endDay = dateKey(end);
+  if (startDay === endDay) return startLabel;
+
+  const endLabel = startDay.slice(0, 7) === endDay.slice(0, 7)
+    ? Number(endDay.slice(-2))
+    : eventDateFormatter.format(end).toUpperCase();
+  return `${startLabel}–${endLabel}`;
+};
 
 const eventTimeLabel = (start: Date, end?: Date) => {
   const formatter = new Intl.DateTimeFormat('en-US', {
@@ -110,7 +124,9 @@ export function buildEventOccurrences(classEntries: any[], zeffyData: ZeffyData,
   const websiteEvents: EventOccurrence[] = classEntries
     .map(({ id, data }) => {
       const start = safeDate(data.dateStart)!;
-      const end = safeDate(data.dateEnd) ?? undefined;
+      const lastDay = safeDate(data.dateEnd);
+      const startDay = dateKey(start);
+      const end = lastDay && dateKey(lastDay) >= startDay ? lastDay : undefined;
       const status = data.status === 'cancelled'
         ? 'cancelled'
         : data.status === 'past' || hasEventDatePassed(start, end)
@@ -124,9 +140,9 @@ export function buildEventOccurrences(classEntries: any[], zeffyData: ZeffyData,
         kind: data.kind ?? 'Class',
         start,
         end,
-        dateKey: dateKey(start),
+        dateKey: startDay,
         monthKey: monthKey(start),
-        dateLabel: data.dateLabel,
+        dateLabel: eventDateLabel(start, end),
         timeLabel: data.time,
         instructor: data.instructor,
         price: data.price?.trim() || undefined,
