@@ -99,10 +99,10 @@ External links should lead directly to public, reputable pages and should be rev
 Open **Prepare an image** beside an image field or from the red button at the lower right of the website editor. Both open the tool in a separate tab, so you can keep editing your draft. The tool also works [without signing in](https://www.creativeartistsames.org/image-prep/).
 
 1. Choose **CASA website** or **Zeffy event**, then select a JPG, PNG, or WebP.
-2. Drag and zoom to frame the image. For CASA, use **Square** for most photos, **Banner** for wide headers, or **Original proportions** for a full poster. Leave a little room around faces and artwork. Zeffy uses a square crop.
-3. Choose **Download image** and upload the file to the appropriate image field. For Zeffy, upload the JPG as the campaign banner. The CASA calendar imports that image with the event.
+2. Drag and zoom to frame the image. Choose **Fit entire image** to keep the full image within the frame, then choose a background color for the extra space. For CASA, use **Square (1:1)** for most photos, **Banner** for wide headers, or **Original proportions** for a full poster. Zeffy uses a square frame.
+3. Choose **Download**. The tool processes the image once and downloads it automatically. Upload the file to the appropriate image field. For Zeffy, upload the JPG as the campaign banner. The CASA calendar imports that image with the event.
 
-The download uses the crop shown in the tool. CASA images under 1 MB keep their format. Larger images become WebP. The tool never enlarges the pixels and caps each download at 1.5 MB. Zeffy JPGs are limited to 1,200 × 1,200 pixels. Check the finished page on desktop and mobile after publishing.
+The download uses the framing shown in the tool. Its file size is estimated until you download it. CASA images under 1 MB keep their format, and larger images become WebP. The tool never enlarges the photograph's pixels and caps each download at 1.5 MB. Zeffy JPGs are limited to 1,200 × 1,200 pixels. Check the finished page on desktop and mobile after publishing.
 
 Keep the CASA gallery to roughly 20–30 strong photos of the studios, artists and artwork. For larger collections, use an external gallery link like the CASA 25th Anniversary photobook.
 
