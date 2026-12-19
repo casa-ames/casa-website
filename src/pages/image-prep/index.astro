@@ -6,7 +6,7 @@
     <meta name="robots" content="noindex" />
     <meta name="theme-color" content="#ffffff" />
     <link rel="icon" type="image/png" href="../favicon-64.png" />
-    <title>Prepare an image — CASA Website Editor</title>
+    <title>Prepare an image in three steps — CASA Website Editor</title>
     <style is:global>
       :root {
         --red: #ff0000;
@@ -69,13 +69,15 @@
       main { padding-block: clamp(2.75rem, 5vw, 4.5rem); }
 
       h1 {
-        max-width: 800px;
+        max-width: 1050px;
         margin: 0;
-        font-size: clamp(3rem, 7vw, 6.8rem);
+        font-size: clamp(2.75rem, 6vw, 5.4rem);
         font-weight: 500;
         letter-spacing: -0.06em;
-        line-height: 0.9;
+        line-height: 1.04;
       }
+
+      .intro p { margin: 1rem 0 0; font-size: clamp(1.05rem, 2vw, 1.25rem); color: var(--gray-700); }
 
       .destination { margin-top: clamp(2rem, 4vw, 3rem); padding-top: 1.5rem; border-top: 1px solid var(--gray-200); }
 
@@ -147,7 +149,7 @@
 
       .button:hover { border-color: var(--black); background: var(--black); }
 
-      .button[aria-disabled="true"] { border-color: var(--gray-200); background: var(--gray-200); color: var(--gray-700); cursor: not-allowed; pointer-events: none; }
+      .button:disabled { border-color: var(--gray-200); background: var(--gray-200); color: var(--gray-700); cursor: wait; }
 
       .privacy { margin-top: 1.5rem; padding-left: 1rem; border-left: 3px solid var(--red); color: var(--gray-700); }
 
@@ -176,7 +178,7 @@
 
       .crop-stage:active { cursor: grabbing; }
 
-      .preview-image { position: absolute; max-width: none; pointer-events: none; }
+      .preview-image { position: absolute; inset: 0 auto auto 0; max-width: none; pointer-events: none; will-change: transform; }
 
       .crop-grid {
         position: absolute;
@@ -224,6 +226,19 @@
         cursor: pointer;
       }
 
+      .background-controls {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 0.5rem 0.85rem;
+        margin: 0.2rem 0 1.25rem;
+      }
+
+      .background-controls label { font-weight: 700; }
+      .background-controls select { width: auto; min-height: 2.5rem; padding-block: 0.35rem; }
+      .background-controls input[type="color"] { width: 3rem; height: 2.5rem; padding: 0.2rem; border: 1px solid var(--black); background: var(--white); cursor: pointer; }
+      .background-controls small { flex-basis: 100%; color: var(--gray-700); }
+
       .result-meta { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 1px; background: var(--gray-200); gap: 1px; }
 
       .stat { min-width: 0; padding: 0.85rem; background: var(--white); }
@@ -237,8 +252,6 @@
       .result-actions p { margin: 0; color: var(--gray-700); overflow-wrap: anywhere; }
 
       .steps { margin: clamp(2rem, 4vw, 3rem) 0 0; }
-
-      .steps h2 { margin: 0 0 1.5rem; font-size: clamp(1.8rem, 3vw, 3rem); font-weight: 500; letter-spacing: -0.04em; }
 
       .steps ol { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; margin: 0; padding-left: 1.3rem; }
 
@@ -256,6 +269,10 @@
         .topbar { align-items: flex-start; flex-direction: column; justify-content: center; gap: 0.25rem; padding-block: 1rem; }
         .brand img { width: 64px; }
         .destination-card { padding: 0.85rem; }
+        .zoom-controls { display: grid; grid-template-columns: auto minmax(0, 1fr); }
+        .zoom-controls input { width: 100%; }
+        .zoom-controls #fit { justify-self: start; }
+        .zoom-controls #reset { justify-self: end; }
         .result-actions { align-items: stretch; flex-direction: column; }
         .button { width: 100%; }
       }
@@ -272,14 +289,14 @@
 
     <main class="shell">
       <section class="intro" aria-labelledby="page-title">
-        <h1 id="page-title">Prepare an image.</h1>
+        <h1 id="page-title">Prepare an image in three steps</h1>
+        <p>This tool crops and resizes images for efficient web storage.</p>
       </section>
 
-      <section class="steps" aria-labelledby="steps-title">
-        <h2 id="steps-title">Prepare an image in three steps</h2>
+      <section class="steps" aria-label="Three preparation steps">
         <ol>
           <li>Choose a destination and select your image.</li>
-          <li>Choose a shape, then drag and zoom to frame the image.</li>
+          <li>Choose a shape, then drag and zoom or fit the entire image.</li>
           <li>Download the crop and upload it to your chosen destination.</li>
         </ol>
       </section>
@@ -315,7 +332,7 @@
           </div>
 
           <div class="field">
-            <label for="frame-shape">Framing preview <span id="shape-tip">(Square is recommended for most images, except banners.)</span></label>
+            <label for="frame-shape">Framing preview <span id="shape-tip">(Square 1:1 is recommended for most images, except banners.)</span></label>
             <select id="frame-shape" name="frame-shape" aria-describedby="frame-help">
               <option value="square">Square (1:1)</option>
               <option value="3:4">3:4</option>
@@ -350,16 +367,28 @@
             <div class="zoom-controls">
               <label for="zoom">Zoom</label>
               <input id="zoom" type="range" min="1" max="8" step="any" value="1" />
+              <button class="reset-button" id="fit" type="button">Fit entire image</button>
               <button class="reset-button" id="reset" type="button">Reset framing</button>
+            </div>
+            <div class="background-controls">
+              <label for="background-choice">Background color</label>
+              <select id="background-choice">
+                <option value="#ffffff">White</option>
+                <option value="#000000">Black</option>
+                <option value="custom">Custom color</option>
+              </select>
+              <input id="background-color" type="color" aria-label="Choose a custom background color" value="#ffffff" hidden />
+              <small>Fills the extra space when the image does not cover the frame.</small>
             </div>
             <div class="result-meta">
               <div class="stat"><span>Original</span><strong id="original-stat">—</strong></div>
-              <div class="stat"><span>Download</span><strong id="prepared-stat">—</strong></div>
+              <div class="stat"><span id="prepared-label">Estimated download</span><strong id="prepared-stat">—</strong></div>
             </div>
             <div class="result-actions">
               <p id="output-name"></p>
-              <a class="button" id="download" download aria-disabled="true">Download image</a>
+              <button class="button" id="download" type="button" disabled>Download</button>
             </div>
+            <a id="download-again" download hidden>Download again</a>
           </section>
           <p class="status" id="status" role="status"></p>
         </div>
